@@ -1,0 +1,7 @@
+Protocol DEMO-001 Version 1.0
+
+4.1 Inclusion criteria
+Participants must be aged 18 to 65 years. Body weight must be at least 50 kg.
+
+4.2 Exclusion criteria
+Pregnant or breastfeeding participants are excluded.

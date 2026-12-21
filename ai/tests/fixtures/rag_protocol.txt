@@ -1,0 +1,50 @@
+Clinical Trial Protocol Number: ENC-WH-2026-01
+Version 2.0   Version date: 12 Nov 2026
+
+5. SELECTION OF PARTICIPANTS
+
+5.1 Inclusion Criteria
+
+Participants must be aged 18 to 65 years inclusive at screening. Participants must have a body mass index (BMI) between 18.5 and 32.0 kg/m2 at screening.
+
+5.2 Exclusion Criteria
+
+Participants who received systemic corticosteroids within 30 days before screening are excluded.
+
+Exception: topical or inhaled corticosteroids are permitted.
+
+Participants with a platelet count below 100 x10^9/L at screening are excluded. Participants with a positive pregnancy test are excluded.
+
+6. STUDY VISITS AND SCHEDULE
+
+6.1 Visit windows
+
+Visit 2 (Day 14) must take place within 3 days either side of the target day. Visit 3 (Day 28) must take place within 5 days either side of the target day. Assessments performed outside the visit window are protocol deviations and must be recorded.
+
+6.2 Vital signs
+
+Systolic blood pressure, diastolic blood pressure, pulse rate and temperature are measured after the participant has rested seated for 5 minutes. Blood pressure is recorded in mmHg, pulse in beats per minute and temperature in degrees Celsius.
+
+7. INVESTIGATIONAL PRODUCT
+
+7.1 Dosing
+
+The investigational product is applied once daily. The maximum daily dose is 2.0 g of gel per application site. Missed doses must not be doubled the next day.
+
+7.2 Storage
+
+Store the investigational product at 2 to 8 degrees Celsius and protect it from light. Temperature excursions must be reported to the monitor within 24 hours.
+
+8. SAFETY REPORTING
+
+8.1 Adverse events
+
+All adverse events are recorded from signing of the informed consent until the end of study visit. The investigator assesses seriousness, severity and causality of each event.
+
+8.2 Serious adverse events
+
+A serious adverse event (SAE) must be reported to the sponsor within 24 hours of the site becoming aware of it. The SAE form must include the date of hospitalization and the outcome.
+
+9. CONCOMITANT MEDICATION
+
+All medications taken from 30 days before screening until the end of study visit are recorded with the dose, route, start date and stop date. Prohibited medications include systemic corticosteroids, immunosuppressants and other topical wound-healing products.

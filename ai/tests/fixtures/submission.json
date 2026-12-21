@@ -1,0 +1,78 @@
+{
+  "id": "tKuPmCF3QZkQaPGV4iyS_",
+  "form_id": "N8L9FVHpqH6DLqtW37KGN",
+  "form_version_title": "demo-form",
+  "customer_id": "cZDmykupZkepax2I2Tk2V",
+  "answers": [
+    {
+      "question_id": "12004713-30e6-4564-806d-5516973ed9ef",
+      "value": "2026-09-23",
+      "file_refs": null
+    },
+    {
+      "question_id": "ef374a50-abb2-46f4-b431-873385c79630",
+      "value": " 1 to 2 stools more than normal",
+      "file_refs": null
+    },
+    {
+      "question_id": "ac099dcd-8f86-4261-8e25-0c3e1927d8a2",
+      "value": "0 – No blood seen",
+      "file_refs": null
+    },
+    {
+      "question_id": "d8209e1f-2e49-4687-bef6-27c90f61b9c8",
+      "value": "1 – Mild disease",
+      "file_refs": null
+    },
+    {
+      "question_id": "83b56ed3-2525-4dba-8f3f-d9eb1e5432b4",
+      "value": "2",
+      "file_refs": null
+    },
+    {
+      "question_id": "cec05627-f19e-4c89-822c-ea17202ad506",
+      "value": "68.4",
+      "file_refs": null
+    },
+    {
+      "question_id": "890d0f14-cbb1-4668-895e-6b137167cd95",
+      "value": "118",
+      "file_refs": null
+    },
+    {
+      "question_id": "c3aed803-9dd9-4ed2-9006-c933091f35ea",
+      "value": "76",
+      "file_refs": null
+    },
+    {
+      "question_id": "b65b118a-0eab-4df5-af0a-0d4130dc2690",
+      "value": "72",
+      "file_refs": null
+    },
+    {
+      "question_id": "98992f1a-2a3a-4228-a8b5-2496e348a4ba",
+      "value": "36.7",
+      "file_refs": null
+    },
+    {
+      "question_id": "ebe30139-9fe4-45a1-b7c9-19872869dab1",
+      "value": "Mesalazine 2.4g/day, unchanged since Visit 2",
+      "file_refs": null
+    },
+    {
+      "question_id": "7820cd14-e97c-40ac-b251-4ef30df3fff4",
+      "value": "None reported",
+      "file_refs": null
+    },
+    {
+      "question_id": "16f095f7-33cb-409d-990c-24d5bde83436",
+      "value": "Yes",
+      "file_refs": null
+    }
+  ],
+  "status": "cda_reconciled",
+  "created_at": "2026-09-23T10:12:03.299636+00:00",
+  "submitted_at": "2026-09-23T10:18:47.703595+00:00",
+  "submitted_by_name": null,
+  "form_created_by_name": null
+}

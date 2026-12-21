@@ -1,0 +1,9 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {"Sid": "DescribeOne", "Effect": "Allow", "Action": "ec2:DescribeInstances", "Resource": "*"},
+    {"Sid": "StartOnlyTheAiInstance", "Effect": "Allow", "Action": "ec2:StartInstances",
+     "Resource": "arn:aws:ec2:REGION:ACCOUNT_ID:instance/INSTANCE_ID"},
+    {"Sid": "Logs", "Effect": "Allow", "Action": ["logs:CreateLogGroup", "logs:CreateLogStream", "logs:PutLogEvents"], "Resource": "*"}
+  ]
+}

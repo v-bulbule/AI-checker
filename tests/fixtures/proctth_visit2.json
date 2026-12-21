@@ -1,0 +1,811 @@
+{
+  "formValues": {},
+  "fields": [
+    {
+      "id": 1794990276682,
+      "type": "radio",
+      "label": "Visit 2 ",
+      "value": "done_",
+      "visibleElements": [],
+      "mandatoryElements": [],
+      "choices": [
+        {
+          "label": "Done ",
+          "value": "done_"
+        },
+        {
+          "label": "Not done (Only if entire visit was not done) ",
+          "value": "not_done_(only_if_entire_visit_was_not_done)_"
+        }
+      ],
+      "options": [
+        {
+          "label": {
+            "label": "Done ",
+            "value": "done_"
+          },
+          "value": {
+            "label": "Done ",
+            "value": "done_"
+          }
+        },
+        {
+          "label": {
+            "label": "Not done (Only if entire visit was not done) ",
+            "value": "not_done_(only_if_entire_visit_was_not_done)_"
+          },
+          "value": {
+            "label": "Not done (Only if entire visit was not done) ",
+            "value": "not_done_(only_if_entire_visit_was_not_done)_"
+          }
+        }
+      ],
+      "hideLabel": true,
+      "validationMode": "hard",
+      "mandatory": true,
+      "rules": []
+    },
+    {
+      "id": 1794990323203,
+      "type": "date",
+      "label": "Visit Date",
+      "value": {},
+      "visibleElements": [],
+      "mandatoryElements": [],
+      "rules": [
+        {
+          "ruleName": "VISIT",
+          "ifCondition": {
+            "field": 1794990276682,
+            "operator": "equals",
+            "value": "not_done_(only_if_entire_visit_was_not_done)_"
+          },
+          "thenAction": {
+            "action": "hide",
+            "field": 1794990323203
+          }
+        }
+      ]
+    },
+    {
+      "id": 1794990355140,
+      "type": "radio",
+      "label": "Did the participant have any changes or  additions to their concomitant medication  since the previous visit?",
+      "value": {},
+      "visibleElements": [],
+      "mandatoryElements": [],
+      "choices": [
+        {
+          "label": "Yes ",
+          "value": "yes_"
+        },
+        {
+          "label": "No",
+          "value": "no"
+        }
+      ],
+      "options": [
+        {
+          "label": {
+            "label": "Yes ",
+            "value": "yes_"
+          },
+          "value": {
+            "label": "Yes ",
+            "value": "yes_"
+          }
+        },
+        {
+          "label": {
+            "label": "No",
+            "value": "no"
+          },
+          "value": {
+            "label": "No",
+            "value": "no"
+          }
+        }
+      ],
+      "hideLabel": true,
+      "rules": [
+        {
+          "ruleName": "VISIT",
+          "ifCondition": {
+            "field": 1794990276682,
+            "operator": "equals",
+            "value": "not_done_(only_if_entire_visit_was_not_done)_"
+          },
+          "thenAction": {
+            "action": "hide",
+            "field": 1794990355140
+          }
+        }
+      ],
+      "validationMode": "soft"
+    },
+    {
+      "id": 1794990390485,
+      "type": "radio",
+      "label": "Wound cleansed ",
+      "value": {},
+      "visibleElements": [],
+      "mandatoryElements": [],
+      "choices": [
+        {
+          "label": "Yes ",
+          "value": "yes_"
+        },
+        {
+          "label": "No",
+          "value": "no"
+        }
+      ],
+      "options": [
+        {
+          "label": {
+            "label": "Yes ",
+            "value": "yes_"
+          },
+          "value": {
+            "label": "Yes ",
+            "value": "yes_"
+          }
+        },
+        {
+          "label": {
+            "label": "No",
+            "value": "no"
+          },
+          "value": {
+            "label": "No",
+            "value": "no"
+          }
+        }
+      ],
+      "hideLabel": true,
+      "rules": [
+        {
+          "ruleName": "VISIT",
+          "ifCondition": {
+            "field": 1794990276682,
+            "operator": "equals",
+            "value": "not_done_(only_if_entire_visit_was_not_done)_"
+          },
+          "thenAction": {
+            "action": "hide",
+            "field": 1794990390485
+          }
+        }
+      ]
+    },
+    {
+      "id": 1794990392541,
+      "type": "radio",
+      "label": "Standardized photograph obtained ",
+      "value": {},
+      "visibleElements": [],
+      "mandatoryElements": [],
+      "choices": [
+        {
+          "label": "Yes ",
+          "value": "yes_"
+        },
+        {
+          "label": "No",
+          "value": "no"
+        }
+      ],
+      "options": [
+        {
+          "label": {
+            "label": "Yes ",
+            "value": "yes_"
+          },
+          "value": {
+            "label": "Yes ",
+            "value": "yes_"
+          }
+        },
+        {
+          "label": {
+            "label": "No",
+            "value": "no"
+          },
+          "value": {
+            "label": "No",
+            "value": "no"
+          }
+        }
+      ],
+      "hideLabel": true,
+      "instructions": "(Note-Please take the wound photograph after cleansing and before reapplying the IP.)",
+      "rules": [
+        {
+          "ruleName": "VISIT",
+          "ifCondition": {
+            "field": 1794990276682,
+            "operator": "equals",
+            "value": "not_done_(only_if_entire_visit_was_not_done)_"
+          },
+          "thenAction": {
+            "action": "hide",
+            "field": 1794990392541
+          }
+        }
+      ]
+    },
+    {
+      "id": 1794990533048,
+      "type": "number",
+      "label": "Wound area (cm²) measurement by  Wound Genius mobile App ",
+      "value": {},
+      "visibleElements": [],
+      "mandatoryElements": [],
+      "hideLabel": true,
+      "unit": "cm²",
+      "format": "decimal",
+      "validationMode": "soft",
+      "rules": [
+        {
+          "ruleName": "VISIT",
+          "ifCondition": {
+            "field": 1794990276682,
+            "operator": "equals",
+            "value": "not_done_(only_if_entire_visit_was_not_done)_"
+          },
+          "thenAction": {
+            "action": "hide",
+            "field": 1794990533048
+          }
+        }
+      ]
+    },
+    {
+      "id": 1794990568892,
+      "type": "radio",
+      "label": "Complete target-wound closure ",
+      "value": {},
+      "visibleElements": [],
+      "mandatoryElements": [],
+      "choices": [
+        {
+          "label": "Yes ",
+          "value": "yes_"
+        },
+        {
+          "label": "No",
+          "value": "no"
+        }
+      ],
+      "options": [
+        {
+          "label": {
+            "label": "Yes ",
+            "value": "yes_"
+          },
+          "value": {
+            "label": "Yes ",
+            "value": "yes_"
+          }
+        },
+        {
+          "label": {
+            "label": "No",
+            "value": "no"
+          },
+          "value": {
+            "label": "No",
+            "value": "no"
+          }
+        }
+      ],
+      "hideLabel": true,
+      "rules": [
+        {
+          "ruleName": "VISIT",
+          "ifCondition": {
+            "field": 1794990276682,
+            "operator": "equals",
+            "value": "not_done_(only_if_entire_visit_was_not_done)_"
+          },
+          "thenAction": {
+            "action": "hide",
+            "field": 1794990568892
+          }
+        }
+      ]
+    },
+    {
+      "id": 1794990595065,
+      "type": "number",
+      "label": "Re-epithelialization score ",
+      "value": {},
+      "visibleElements": [],
+      "mandatoryElements": [],
+      "hideLabel": true,
+      "size": "medium",
+      "min": "0",
+      "max": "5",
+      "rules": [
+        {
+          "ruleName": "VISIT",
+          "ifCondition": {
+            "field": 1794990276682,
+            "operator": "equals",
+            "value": "not_done_(only_if_entire_visit_was_not_done)_"
+          },
+          "thenAction": {
+            "action": "hide",
+            "field": 1794990595065
+          }
+        }
+      ]
+    },
+    {
+      "id": 1794990627029,
+      "type": "number",
+      "label": "Pain NRS (0-10)",
+      "value": {},
+      "visibleElements": [],
+      "mandatoryElements": [],
+      "hideLabel": true,
+      "size": "medium",
+      "min": "0",
+      "max": "10",
+      "rules": [
+        {
+          "ruleName": "VISIT",
+          "ifCondition": {
+            "field": 1794990276682,
+            "operator": "equals",
+            "value": "not_done_(only_if_entire_visit_was_not_done)_"
+          },
+          "thenAction": {
+            "action": "hide",
+            "field": 1794990627029
+          }
+        }
+      ]
+    },
+    {
+      "id": 1794990646733,
+      "type": "number",
+      "label": "IGA score(0-3)",
+      "value": {},
+      "visibleElements": [],
+      "mandatoryElements": [],
+      "hideLabel": true,
+      "size": "medium",
+      "min": "0",
+      "max": "3",
+      "rules": [
+        {
+          "ruleName": "VISIT",
+          "ifCondition": {
+            "field": 1794990276682,
+            "operator": "equals",
+            "value": "not_done_(only_if_entire_visit_was_not_done)_"
+          },
+          "thenAction": {
+            "action": "hide",
+            "field": 1794990646733
+          }
+        }
+      ]
+    },
+    {
+      "id": 1794990662845,
+      "type": "number",
+      "label": "Exudate score(0-4)",
+      "value": {},
+      "visibleElements": [],
+      "mandatoryElements": [],
+      "hideLabel": true,
+      "size": "medium",
+      "min": "0",
+      "max": "4",
+      "rules": [
+        {
+          "ruleName": "VISIT",
+          "ifCondition": {
+            "field": 1794990276682,
+            "operator": "equals",
+            "value": "not_done_(only_if_entire_visit_was_not_done)_"
+          },
+          "thenAction": {
+            "action": "hide",
+            "field": 1794990662845
+          }
+        }
+      ]
+    },
+    {
+      "id": 1794990664325,
+      "type": "number",
+      "label": "Crust score (0-4)",
+      "value": {},
+      "visibleElements": [],
+      "mandatoryElements": [],
+      "hideLabel": true,
+      "size": "medium",
+      "min": "0",
+      "max": "4",
+      "rules": [
+        {
+          "ruleName": "VISIT",
+          "ifCondition": {
+            "field": 1794990276682,
+            "operator": "equals",
+            "value": "not_done_(only_if_entire_visit_was_not_done)_"
+          },
+          "thenAction": {
+            "action": "hide",
+            "field": 1794990664325
+          }
+        }
+      ]
+    },
+    {
+      "id": 1794990702541,
+      "type": "radio",
+      "label": "Infection assessment as per Infection Adjudication Criteria ",
+      "value": {},
+      "visibleElements": [],
+      "mandatoryElements": [],
+      "choices": [
+        {
+          "label": "No infection ",
+          "value": "no_infection_"
+        },
+        {
+          "label": "Present",
+          "value": "present"
+        }
+      ],
+      "options": [
+        {
+          "label": {
+            "label": "No infection ",
+            "value": "no_infection_"
+          },
+          "value": {
+            "label": "No infection ",
+            "value": "no_infection_"
+          }
+        },
+        {
+          "label": {
+            "label": "Present",
+            "value": "present"
+          },
+          "value": {
+            "label": "Present",
+            "value": "present"
+          }
+        }
+      ],
+      "hideLabel": true,
+      "rules": [
+        {
+          "ruleName": "VISIT",
+          "ifCondition": {
+            "field": 1794990276682,
+            "operator": "equals",
+            "value": "not_done_(only_if_entire_visit_was_not_done)_"
+          },
+          "thenAction": {
+            "action": "hide",
+            "field": 1794990702541
+          }
+        }
+      ]
+    },
+    {
+      "id": 1794990733469,
+      "type": "radio",
+      "label": "Local tolerability completed ",
+      "value": {},
+      "visibleElements": [],
+      "mandatoryElements": [],
+      "choices": [
+        {
+          "label": "Yes",
+          "value": "yes"
+        },
+        {
+          "label": "No",
+          "value": "no"
+        }
+      ],
+      "options": [
+        {
+          "label": {
+            "label": "Yes",
+            "value": "yes"
+          },
+          "value": {
+            "label": "Yes",
+            "value": "yes"
+          }
+        },
+        {
+          "label": {
+            "label": "No",
+            "value": "no"
+          },
+          "value": {
+            "label": "No",
+            "value": "no"
+          }
+        }
+      ],
+      "hideLabel": true,
+      "rules": [
+        {
+          "ruleName": "VISIT",
+          "ifCondition": {
+            "field": 1794990276682,
+            "operator": "equals",
+            "value": "not_done_(only_if_entire_visit_was_not_done)_"
+          },
+          "thenAction": {
+            "action": "hide",
+            "field": 1794990733469
+          }
+        }
+      ]
+    },
+    {
+      "id": 1794991271464,
+      "type": "matrixChoice",
+      "label": "Parameter",
+      "matrixType": "checkbox",
+      "rows": [
+        "Erythema ",
+        "Burning / stinging",
+        "Pruritus ",
+        "Pain at wound site",
+        "Maceration ",
+        "Allergic reaction"
+      ],
+      "cols": [
+        "0 Absent",
+        "1 Mild",
+        "2 Moderate",
+        "3 Severe"
+      ],
+      "value": {},
+      "visibleElements": [],
+      "mandatoryElements": [
+        "Erythema ",
+        "Burning / stinging",
+        "Pruritus ",
+        "Pain at wound site",
+        "Maceration ",
+        "Allergic reaction"
+      ],
+      "hoverText": "Parameter",
+      "markAllMandatory": true,
+      "validationMode": "soft",
+      "cellSettings": {
+        "showColumns": 3
+      },
+      "rules": [
+        {
+          "ruleName": "VISIT",
+          "ifCondition": {
+            "field": 1794990276682,
+            "operator": "equals",
+            "value": "not_done_(only_if_entire_visit_was_not_done)_"
+          },
+          "thenAction": {
+            "action": "hide",
+            "field": 1794991271464
+          }
+        },
+        {
+          "ruleName": "VISIT",
+          "ifCondition": {
+            "field": 1794990276682,
+            "operator": "equals",
+            "value": "not_done_(only_if_entire_visit_was_not_done)_"
+          },
+          "thenAction": {
+            "action": "hide",
+            "field": 1794991271464
+          }
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "ruleName": "VISIT",
+      "ifCondition": {
+        "field": 1794990276682,
+        "operator": "equals",
+        "value": "not_done_(only_if_entire_visit_was_not_done)_"
+      },
+      "thenAction": {
+        "action": "hide",
+        "field": 1794990323203
+      }
+    },
+    {
+      "ruleName": "VISIT",
+      "ifCondition": {
+        "field": 1794990276682,
+        "operator": "equals",
+        "value": "not_done_(only_if_entire_visit_was_not_done)_"
+      },
+      "thenAction": {
+        "action": "hide",
+        "field": 1794990355140
+      }
+    },
+    {
+      "ruleName": "VISIT",
+      "ifCondition": {
+        "field": 1794990276682,
+        "operator": "equals",
+        "value": "not_done_(only_if_entire_visit_was_not_done)_"
+      },
+      "thenAction": {
+        "action": "hide",
+        "field": 1794990390485
+      }
+    },
+    {
+      "ruleName": "VISIT",
+      "ifCondition": {
+        "field": 1794990276682,
+        "operator": "equals",
+        "value": "not_done_(only_if_entire_visit_was_not_done)_"
+      },
+      "thenAction": {
+        "action": "hide",
+        "field": 1794990392541
+      }
+    },
+    {
+      "ruleName": "VISIT",
+      "ifCondition": {
+        "field": 1794990276682,
+        "operator": "equals",
+        "value": "not_done_(only_if_entire_visit_was_not_done)_"
+      },
+      "thenAction": {
+        "action": "hide",
+        "field": 1794990533048
+      }
+    },
+    {
+      "ruleName": "VISIT",
+      "ifCondition": {
+        "field": 1794990276682,
+        "operator": "equals",
+        "value": "not_done_(only_if_entire_visit_was_not_done)_"
+      },
+      "thenAction": {
+        "action": "hide",
+        "field": 1794990568892
+      }
+    },
+    {
+      "ruleName": "VISIT",
+      "ifCondition": {
+        "field": 1794990276682,
+        "operator": "equals",
+        "value": "not_done_(only_if_entire_visit_was_not_done)_"
+      },
+      "thenAction": {
+        "action": "hide",
+        "field": 1794990595065
+      }
+    },
+    {
+      "ruleName": "VISIT",
+      "ifCondition": {
+        "field": 1794990276682,
+        "operator": "equals",
+        "value": "not_done_(only_if_entire_visit_was_not_done)_"
+      },
+      "thenAction": {
+        "action": "hide",
+        "field": 1794990627029
+      }
+    },
+    {
+      "ruleName": "VISIT",
+      "ifCondition": {
+        "field": 1794990276682,
+        "operator": "equals",
+        "value": "not_done_(only_if_entire_visit_was_not_done)_"
+      },
+      "thenAction": {
+        "action": "hide",
+        "field": 1794990646733
+      }
+    },
+    {
+      "ruleName": "VISIT",
+      "ifCondition": {
+        "field": 1794990276682,
+        "operator": "equals",
+        "value": "not_done_(only_if_entire_visit_was_not_done)_"
+      },
+      "thenAction": {
+        "action": "hide",
+        "field": 1794990662845
+      }
+    },
+    {
+      "ruleName": "VISIT",
+      "ifCondition": {
+        "field": 1794990276682,
+        "operator": "equals",
+        "value": "not_done_(only_if_entire_visit_was_not_done)_"
+      },
+      "thenAction": {
+        "action": "hide",
+        "field": 1794990664325
+      }
+    },
+    {
+      "ruleName": "VISIT",
+      "ifCondition": {
+        "field": 1794990276682,
+        "operator": "equals",
+        "value": "not_done_(only_if_entire_visit_was_not_done)_"
+      },
+      "thenAction": {
+        "action": "hide",
+        "field": 1794990702541
+      }
+    },
+    {
+      "ruleName": "VISIT",
+      "ifCondition": {
+        "field": 1794990276682,
+        "operator": "equals",
+        "value": "not_done_(only_if_entire_visit_was_not_done)_"
+      },
+      "thenAction": {
+        "action": "hide",
+        "field": 1794990733469
+      }
+    },
+    {
+      "ruleName": "VISIT",
+      "ifCondition": {
+        "field": 1794990276682,
+        "operator": "equals",
+        "value": "not_done_(only_if_entire_visit_was_not_done)_"
+      },
+      "thenAction": {
+        "action": "hide",
+        "field": 1794991271464
+      }
+    }
+  ],
+  "editChecks": [
+    {
+      "id": "ec_mx71iqta_eig9",
+      "name": "CHK_VSA_01",
+      "fieldId": 1794990323203,
+      "expression": "[visit_date] <= today()",
+      "variables": [
+        {
+          "name": "visit_date",
+          "fieldId": 1794990323203,
+          "label": "Visit Date",
+          "type": "date"
+        }
+      ],
+      "raiseWhen": "false",
+      "message": "Visit date cannot be future date.",
+      "emptyAsZero": false,
+      "enabled": true
+    }
+  ]
+}

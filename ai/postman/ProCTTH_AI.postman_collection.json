@@ -1,0 +1,577 @@
+{
+ "info": {
+  "name": "ProCTTH AI Service (MedGemma 1.5)",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "variable": [
+  {
+   "key": "baseUrl",
+   "value": "http://localhost:8080"
+  },
+  {
+   "key": "apiKey",
+   "value": ""
+  },
+  {
+   "key": "adminKey",
+   "value": ""
+  },
+  {
+   "key": "jobId",
+   "value": "000000"
+  }
+ ],
+ "item": [
+  {
+   "name": "01 Health",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/health",
+    "header": []
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('status', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+       ""
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "02 Ready (deep)",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/ready?deep=true",
+    "header": []
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('status', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+       "pm.test('ready', () => pm.expect(pm.response.json().status).to.eql('ready'));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "03 Model config",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/v1/models/config",
+    "header": [
+     {
+      "key": "X-API-Key",
+      "value": "{{adminKey}}"
+     }
+    ]
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('status', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+       "pm.test('16K llamacpp', () => { const j = pm.response.json(); pm.expect(j.contextWindow).to.eql(16384); pm.expect(j.llmProvider).to.eql('llamacpp'); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "04 Model ping",
+   "request": {
+    "method": "POST",
+    "url": "{{baseUrl}}/v1/models/ping",
+    "header": [
+     {
+      "key": "X-API-Key",
+      "value": "{{adminKey}}"
+     }
+    ]
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('status', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+       "pm.test('model answered', () => pm.expect(pm.response.json().ok).to.be.true);"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "05 Upload protocol",
+   "request": {
+    "method": "POST",
+    "url": "{{baseUrl}}/v1/documents",
+    "header": [
+     {
+      "key": "X-API-Key",
+      "value": "{{adminKey}}"
+     }
+    ],
+    "body": {
+     "mode": "formdata",
+     "formdata": [
+      {
+       "key": "file",
+       "type": "file",
+       "src": "demo_protocol.txt"
+      },
+      {
+       "key": "documentId",
+       "value": "demo-protocol",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('status', () => pm.expect(pm.response.code).to.be.oneOf([202, 409]));",
+       ""
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "06 Document status (wait for indexed)",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/v1/documents/demo-protocol",
+    "header": [
+     {
+      "key": "X-API-Key",
+      "value": "{{apiKey}}"
+     }
+    ]
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('status', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+       ""
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "07 Search protocol",
+   "request": {
+    "method": "POST",
+    "url": "{{baseUrl}}/v1/documents/search",
+    "header": [
+     {
+      "key": "X-API-Key",
+      "value": "{{apiKey}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"query\": \"inclusion criteria\",\n  \"documentIds\": [\n    \"demo-protocol\"\n  ]\n}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('status', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+       ""
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "08 Assistant chat",
+   "request": {
+    "method": "POST",
+    "url": "{{baseUrl}}/v1/chat",
+    "header": [
+     {
+      "key": "X-API-Key",
+      "value": "{{apiKey}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"message\": \"What are the inclusion criteria?\",\n  \"documentIds\": [\n    \"demo-protocol\"\n  ]\n}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('status', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+       ""
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "09 Validate form",
+   "request": {
+    "method": "POST",
+    "url": "{{baseUrl}}/v1/forms/validate",
+    "header": [
+     {
+      "key": "X-API-Key",
+      "value": "{{apiKey}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"form\": {\n    \"id\": \"N8L9FVHpqH6DLqtW37KGN\",\n    \"title\": \"demo-form\",\n    \"description\": null,\n    \"sections\": [\n      {\n        \"id\": \"iHi12uHgx2sXMAKJJQOyj\",\n        \"title\": \"Section 1\",\n        \"description\": null,\n        \"questions\": [\n          {\n            \"id\": \"12004713-30e6-4564-806d-5516973ed9ef\",\n            \"type\": \"date\",\n            \"title\": \"Visit date\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": false,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": []\n            }\n          },\n          {\n            \"id\": \"ef374a50-abb2-46f4-b431-873385c79630\",\n            \"type\": \"dropdown\",\n            \"title\": \"Stool frequency subscore\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": [\n              {\n                \"id\": \"86cbc595-c01e-4905-8b33-19175cd4d31a\",\n                \"label\": \"0 -Normal \"\n              },\n              {\n                \"id\": \"42259207-e2a0-477d-908a-418c11f300bb\",\n                \"label\": \" 1 \"\n              },\n              {\n                \"id\": \"55fdf0df-c56c-4ecf-a931-6b7bf5906c2f\",\n                \"label\": \"2 \\u2013 \"\n              },\n              {\n                \"id\": \"ac00f8ce-549f-463a-879f-18d4f508fb23\",\n                \"label\": \">=3\"\n              }\n            ],\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": true,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": [\n                \"demo-protocol\"\n              ]\n            }\n          },\n          {\n            \"id\": \"ac099dcd-8f86-4261-8e25-0c3e1927d8a2\",\n            \"type\": \"dropdown\",\n            \"title\": \"Rectal bleeding subscore\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": [\n              {\n                \"id\": \"24f92aa3-f370-4a33-83b5-6eabbf27f6e8\",\n                \"label\": \"No blood seen\"\n              },\n              {\n                \"id\": \"422fcb9b-f955-4ac3-87d7-9a9b5b17879f\",\n                \"label\": \" Streaks of blood with stool\"\n              },\n              {\n                \"id\": \"8c72a2a0-9db9-4ad9-b3eb-6cb553dbe3c0\",\n                \"label\": \"Obvious blood with stool\"\n              },\n              {\n                \"id\": \"ffe9a73d-e9b4-4a09-b594-6a93e33bb968\",\n                \"label\": \" Blood alone passes\"\n              }\n            ],\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": true,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": [\n                \"AghSFNIS3OLDh7np3_6px\",\n                \"3uVvlfi5kZH93_3HFcXKV\"\n              ]\n            }\n          },\n          {\n            \"id\": \"d8209e1f-2e49-4687-bef6-27c90f61b9c8\",\n            \"type\": \"dropdown\",\n            \"title\": \"Physician's Global Assessment (PGA)\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": [\n              {\n                \"id\": \"149637da-5ec5-4462-b1ee-9335184f56c3\",\n                \"label\": \"Normal\"\n              },\n              {\n                \"id\": \"284fa0ee-f76f-4ca3-94f5-e325870d08e9\",\n                \"label\": \"Mild \"\n              },\n              {\n                \"id\": \"22d77fe2-e7ba-494a-b018-2a4ca0ccf513\",\n                \"label\": \" Moderate \"\n              },\n              {\n                \"id\": \"147ecb83-1aab-48ce-b6af-925e0333e182\",\n                \"label\": \"Severe \"\n              }\n            ],\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": true,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": [\n                \"AghSFNIS3OLDh7np3_6px\",\n                \"3uVvlfi5kZH93_3HFcXKV\"\n              ]\n            }\n          },\n          {\n            \"id\": \"83b56ed3-2525-4dba-8f3f-d9eb1e5432b4\",\n            \"type\": \"number\",\n            \"title\": \"9-point Partial Mayo Score (auto-sum of #2\\u20134)\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": true,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": [\n                \"AghSFNIS3OLDh7np3_6px\",\n                \"3uVvlfi5kZH93_3HFcXKV\"\n              ]\n            }\n          },\n          {\n            \"id\": \"cec05627-f19e-4c89-822c-ea17202ad506\",\n            \"type\": \"number\",\n            \"title\": \"Body weight (kg)\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": false,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": []\n            }\n          },\n          {\n            \"id\": \"890d0f14-cbb1-4668-895e-6b137167cd95\",\n            \"type\": \"number\",\n            \"title\": \"Systolic BP (mmHg)\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": false,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": []\n            }\n          },\n          {\n            \"id\": \"c3aed803-9dd9-4ed2-9006-c933091f35ea\",\n            \"type\": \"number\",\n            \"title\": \"Diastolic BP (mmHg)\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": false,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": []\n            }\n          },\n          {\n            \"id\": \"b65b118a-0eab-4df5-af0a-0d4130dc2690\",\n            \"type\": \"number\",\n            \"title\": \"Pulse (bpm)\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": false,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": []\n            }\n          },\n          {\n            \"id\": \"98992f1a-2a3a-4228-a8b5-2496e348a4ba\",\n            \"type\": \"number\",\n            \"title\": \"Body temperature (\\u00b0C)\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": false,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": []\n            }\n          },\n          {\n            \"id\": \"ebe30139-9fe4-45a1-b7c9-19872869dab1\",\n            \"type\": \"long_text\",\n            \"title\": \"Concomitant medications since last visit\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": false,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": []\n            }\n          },\n          {\n            \"id\": \"7820cd14-e97c-40ac-b251-4ef30df3fff4\",\n            \"type\": \"short_text\",\n            \"title\": \"Adverse events since last visit\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": true,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": [\n                \"AghSFNIS3OLDh7np3_6px\",\n                \"3uVvlfi5kZH93_3HFcXKV\"\n              ]\n            }\n          },\n          {\n            \"id\": \"16f095f7-33cb-409d-990c-24d5bde83436\",\n            \"type\": \"yes_no\",\n            \"title\": \"Patient diary returned?\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": false,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": []\n            }\n          }\n        ]\n      }\n    ],\n    \"status\": \"published\",\n    \"created_by\": \"1o-kyKUlXuQOAPtAQgQ-g\",\n    \"created_at\": \"2026-09-23T09:48:01.674431+00:00\",\n    \"updated_at\": \"2026-09-28T05:04:45.230897+00:00\",\n    \"require_source_document\": true,\n    \"created_by_name\": null,\n    \"consistency_rules\": [\n      {\n        \"id\": \"5884a50ddaed\",\n        \"kind\": \"date_not_after_submission\",\n        \"fields\": [\n          \"12004713-30e6-4564-806d-5516973ed9ef\"\n        ],\n        \"params\": {},\n        \"severity\": \"HIGH\",\n        \"message\": null,\n        \"attribute_to\": null,\n        \"status\": \"active\",\n        \"origin\": \"manual\",\n        \"evidence\": null\n      }\n    ]\n  }\n}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('status', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+       ""
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "10 Propose rules",
+   "request": {
+    "method": "POST",
+    "url": "{{baseUrl}}/v1/forms/rules/propose",
+    "header": [
+     {
+      "key": "X-API-Key",
+      "value": "{{apiKey}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"form\": {\n    \"id\": \"N8L9FVHpqH6DLqtW37KGN\",\n    \"title\": \"demo-form\",\n    \"description\": null,\n    \"sections\": [\n      {\n        \"id\": \"iHi12uHgx2sXMAKJJQOyj\",\n        \"title\": \"Section 1\",\n        \"description\": null,\n        \"questions\": [\n          {\n            \"id\": \"12004713-30e6-4564-806d-5516973ed9ef\",\n            \"type\": \"date\",\n            \"title\": \"Visit date\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": false,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": []\n            }\n          },\n          {\n            \"id\": \"ef374a50-abb2-46f4-b431-873385c79630\",\n            \"type\": \"dropdown\",\n            \"title\": \"Stool frequency subscore\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": [\n              {\n                \"id\": \"86cbc595-c01e-4905-8b33-19175cd4d31a\",\n                \"label\": \"0 -Normal \"\n              },\n              {\n                \"id\": \"42259207-e2a0-477d-908a-418c11f300bb\",\n                \"label\": \" 1 \"\n              },\n              {\n                \"id\": \"55fdf0df-c56c-4ecf-a931-6b7bf5906c2f\",\n                \"label\": \"2 \\u2013 \"\n              },\n              {\n                \"id\": \"ac00f8ce-549f-463a-879f-18d4f508fb23\",\n                \"label\": \">=3\"\n              }\n            ],\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": true,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": [\n                \"demo-protocol\"\n              ]\n            }\n          },\n          {\n            \"id\": \"ac099dcd-8f86-4261-8e25-0c3e1927d8a2\",\n            \"type\": \"dropdown\",\n            \"title\": \"Rectal bleeding subscore\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": [\n              {\n                \"id\": \"24f92aa3-f370-4a33-83b5-6eabbf27f6e8\",\n                \"label\": \"No blood seen\"\n              },\n              {\n                \"id\": \"422fcb9b-f955-4ac3-87d7-9a9b5b17879f\",\n                \"label\": \" Streaks of blood with stool\"\n              },\n              {\n                \"id\": \"8c72a2a0-9db9-4ad9-b3eb-6cb553dbe3c0\",\n                \"label\": \"Obvious blood with stool\"\n              },\n              {\n                \"id\": \"ffe9a73d-e9b4-4a09-b594-6a93e33bb968\",\n                \"label\": \" Blood alone passes\"\n              }\n            ],\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": true,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": [\n                \"AghSFNIS3OLDh7np3_6px\",\n                \"3uVvlfi5kZH93_3HFcXKV\"\n              ]\n            }\n          },\n          {\n            \"id\": \"d8209e1f-2e49-4687-bef6-27c90f61b9c8\",\n            \"type\": \"dropdown\",\n            \"title\": \"Physician's Global Assessment (PGA)\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": [\n              {\n                \"id\": \"149637da-5ec5-4462-b1ee-9335184f56c3\",\n                \"label\": \"Normal\"\n              },\n              {\n                \"id\": \"284fa0ee-f76f-4ca3-94f5-e325870d08e9\",\n                \"label\": \"Mild \"\n              },\n              {\n                \"id\": \"22d77fe2-e7ba-494a-b018-2a4ca0ccf513\",\n                \"label\": \" Moderate \"\n              },\n              {\n                \"id\": \"147ecb83-1aab-48ce-b6af-925e0333e182\",\n                \"label\": \"Severe \"\n              }\n            ],\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": true,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": [\n                \"AghSFNIS3OLDh7np3_6px\",\n                \"3uVvlfi5kZH93_3HFcXKV\"\n              ]\n            }\n          },\n          {\n            \"id\": \"83b56ed3-2525-4dba-8f3f-d9eb1e5432b4\",\n            \"type\": \"number\",\n            \"title\": \"9-point Partial Mayo Score (auto-sum of #2\\u20134)\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": true,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": [\n                \"AghSFNIS3OLDh7np3_6px\",\n                \"3uVvlfi5kZH93_3HFcXKV\"\n              ]\n            }\n          },\n          {\n            \"id\": \"cec05627-f19e-4c89-822c-ea17202ad506\",\n            \"type\": \"number\",\n            \"title\": \"Body weight (kg)\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": false,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": []\n            }\n          },\n          {\n            \"id\": \"890d0f14-cbb1-4668-895e-6b137167cd95\",\n            \"type\": \"number\",\n            \"title\": \"Systolic BP (mmHg)\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": false,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": []\n            }\n          },\n          {\n            \"id\": \"c3aed803-9dd9-4ed2-9006-c933091f35ea\",\n            \"type\": \"number\",\n            \"title\": \"Diastolic BP (mmHg)\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": false,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": []\n            }\n          },\n          {\n            \"id\": \"b65b118a-0eab-4df5-af0a-0d4130dc2690\",\n            \"type\": \"number\",\n            \"title\": \"Pulse (bpm)\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": false,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": []\n            }\n          },\n          {\n            \"id\": \"98992f1a-2a3a-4228-a8b5-2496e348a4ba\",\n            \"type\": \"number\",\n            \"title\": \"Body temperature (\\u00b0C)\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": false,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": []\n            }\n          },\n          {\n            \"id\": \"ebe30139-9fe4-45a1-b7c9-19872869dab1\",\n            \"type\": \"long_text\",\n            \"title\": \"Concomitant medications since last visit\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": false,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": []\n            }\n          },\n          {\n            \"id\": \"7820cd14-e97c-40ac-b251-4ef30df3fff4\",\n            \"type\": \"short_text\",\n            \"title\": \"Adverse events since last visit\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": true,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": [\n                \"AghSFNIS3OLDh7np3_6px\",\n                \"3uVvlfi5kZH93_3HFcXKV\"\n              ]\n            }\n          },\n          {\n            \"id\": \"16f095f7-33cb-409d-990c-24d5bde83436\",\n            \"type\": \"yes_no\",\n            \"title\": \"Patient diary returned?\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": false,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": []\n            }\n          }\n        ]\n      }\n    ],\n    \"status\": \"published\",\n    \"created_by\": \"1o-kyKUlXuQOAPtAQgQ-g\",\n    \"created_at\": \"2026-09-23T09:48:01.674431+00:00\",\n    \"updated_at\": \"2026-09-28T05:04:45.230897+00:00\",\n    \"require_source_document\": true,\n    \"created_by_name\": null,\n    \"consistency_rules\": [\n      {\n        \"id\": \"5884a50ddaed\",\n        \"kind\": \"date_not_after_submission\",\n        \"fields\": [\n          \"12004713-30e6-4564-806d-5516973ed9ef\"\n        ],\n        \"params\": {},\n        \"severity\": \"HIGH\",\n        \"message\": null,\n        \"attribute_to\": null,\n        \"status\": \"active\",\n        \"origin\": \"manual\",\n        \"evidence\": null\n      }\n    ],\n    \"protocolDocumentIds\": [\n      \"demo-protocol\"\n    ]\n  }\n}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('status', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+       ""
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "11 AI check field",
+   "request": {
+    "method": "POST",
+    "url": "{{baseUrl}}/v1/check/field",
+    "header": [
+     {
+      "key": "X-API-Key",
+      "value": "{{apiKey}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"form\": {\n    \"id\": \"N8L9FVHpqH6DLqtW37KGN\",\n    \"title\": \"demo-form\",\n    \"description\": null,\n    \"sections\": [\n      {\n        \"id\": \"iHi12uHgx2sXMAKJJQOyj\",\n        \"title\": \"Section 1\",\n        \"description\": null,\n        \"questions\": [\n          {\n            \"id\": \"12004713-30e6-4564-806d-5516973ed9ef\",\n            \"type\": \"date\",\n            \"title\": \"Visit date\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": false,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": []\n            }\n          },\n          {\n            \"id\": \"ef374a50-abb2-46f4-b431-873385c79630\",\n            \"type\": \"dropdown\",\n            \"title\": \"Stool frequency subscore\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": [\n              {\n                \"id\": \"86cbc595-c01e-4905-8b33-19175cd4d31a\",\n                \"label\": \"0 -Normal \"\n              },\n              {\n                \"id\": \"42259207-e2a0-477d-908a-418c11f300bb\",\n                \"label\": \" 1 \"\n              },\n              {\n                \"id\": \"55fdf0df-c56c-4ecf-a931-6b7bf5906c2f\",\n                \"label\": \"2 \\u2013 \"\n              },\n              {\n                \"id\": \"ac00f8ce-549f-463a-879f-18d4f508fb23\",\n                \"label\": \">=3\"\n              }\n            ],\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": true,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": [\n                \"demo-protocol\"\n              ]\n            }\n          },\n          {\n            \"id\": \"ac099dcd-8f86-4261-8e25-0c3e1927d8a2\",\n            \"type\": \"dropdown\",\n            \"title\": \"Rectal bleeding subscore\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": [\n              {\n                \"id\": \"24f92aa3-f370-4a33-83b5-6eabbf27f6e8\",\n                \"label\": \"No blood seen\"\n              },\n              {\n                \"id\": \"422fcb9b-f955-4ac3-87d7-9a9b5b17879f\",\n                \"label\": \" Streaks of blood with stool\"\n              },\n              {\n                \"id\": \"8c72a2a0-9db9-4ad9-b3eb-6cb553dbe3c0\",\n                \"label\": \"Obvious blood with stool\"\n              },\n              {\n                \"id\": \"ffe9a73d-e9b4-4a09-b594-6a93e33bb968\",\n                \"label\": \" Blood alone passes\"\n              }\n            ],\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": true,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": [\n                \"AghSFNIS3OLDh7np3_6px\",\n                \"3uVvlfi5kZH93_3HFcXKV\"\n              ]\n            }\n          },\n          {\n            \"id\": \"d8209e1f-2e49-4687-bef6-27c90f61b9c8\",\n            \"type\": \"dropdown\",\n            \"title\": \"Physician's Global Assessment (PGA)\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": [\n              {\n                \"id\": \"149637da-5ec5-4462-b1ee-9335184f56c3\",\n                \"label\": \"Normal\"\n              },\n              {\n                \"id\": \"284fa0ee-f76f-4ca3-94f5-e325870d08e9\",\n                \"label\": \"Mild \"\n              },\n              {\n                \"id\": \"22d77fe2-e7ba-494a-b018-2a4ca0ccf513\",\n                \"label\": \" Moderate \"\n              },\n              {\n                \"id\": \"147ecb83-1aab-48ce-b6af-925e0333e182\",\n                \"label\": \"Severe \"\n              }\n            ],\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": true,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": [\n                \"AghSFNIS3OLDh7np3_6px\",\n                \"3uVvlfi5kZH93_3HFcXKV\"\n              ]\n            }\n          },\n          {\n            \"id\": \"83b56ed3-2525-4dba-8f3f-d9eb1e5432b4\",\n            \"type\": \"number\",\n            \"title\": \"9-point Partial Mayo Score (auto-sum of #2\\u20134)\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": true,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": [\n                \"AghSFNIS3OLDh7np3_6px\",\n                \"3uVvlfi5kZH93_3HFcXKV\"\n              ]\n            }\n          },\n          {\n            \"id\": \"cec05627-f19e-4c89-822c-ea17202ad506\",\n            \"type\": \"number\",\n            \"title\": \"Body weight (kg)\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": false,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": []\n            }\n          },\n          {\n            \"id\": \"890d0f14-cbb1-4668-895e-6b137167cd95\",\n            \"type\": \"number\",\n            \"title\": \"Systolic BP (mmHg)\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": false,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": []\n            }\n          },\n          {\n            \"id\": \"c3aed803-9dd9-4ed2-9006-c933091f35ea\",\n            \"type\": \"number\",\n            \"title\": \"Diastolic BP (mmHg)\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": false,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": []\n            }\n          },\n          {\n            \"id\": \"b65b118a-0eab-4df5-af0a-0d4130dc2690\",\n            \"type\": \"number\",\n            \"title\": \"Pulse (bpm)\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": false,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": []\n            }\n          },\n          {\n            \"id\": \"98992f1a-2a3a-4228-a8b5-2496e348a4ba\",\n            \"type\": \"number\",\n            \"title\": \"Body temperature (\\u00b0C)\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": false,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": []\n            }\n          },\n          {\n            \"id\": \"ebe30139-9fe4-45a1-b7c9-19872869dab1\",\n            \"type\": \"long_text\",\n            \"title\": \"Concomitant medications since last visit\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": false,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": []\n            }\n          },\n          {\n            \"id\": \"7820cd14-e97c-40ac-b251-4ef30df3fff4\",\n            \"type\": \"short_text\",\n            \"title\": \"Adverse events since last visit\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": true,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": [\n                \"AghSFNIS3OLDh7np3_6px\",\n                \"3uVvlfi5kZH93_3HFcXKV\"\n              ]\n            }\n          },\n          {\n            \"id\": \"16f095f7-33cb-409d-990c-24d5bde83436\",\n            \"type\": \"yes_no\",\n            \"title\": \"Patient diary returned?\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": false,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": []\n            }\n          }\n        ]\n      }\n    ],\n    \"status\": \"published\",\n    \"created_by\": \"1o-kyKUlXuQOAPtAQgQ-g\",\n    \"created_at\": \"2026-09-23T09:48:01.674431+00:00\",\n    \"updated_at\": \"2026-09-28T05:04:45.230897+00:00\",\n    \"require_source_document\": true,\n    \"created_by_name\": null,\n    \"consistency_rules\": [\n      {\n        \"id\": \"5884a50ddaed\",\n        \"kind\": \"date_not_after_submission\",\n        \"fields\": [\n          \"12004713-30e6-4564-806d-5516973ed9ef\"\n        ],\n        \"params\": {},\n        \"severity\": \"HIGH\",\n        \"message\": null,\n        \"attribute_to\": null,\n        \"status\": \"active\",\n        \"origin\": \"manual\",\n        \"evidence\": null\n      }\n    ]\n  },\n  \"submission\": {\n    \"id\": \"tKuPmCF3QZkQaPGV4iyS_\",\n    \"form_id\": \"N8L9FVHpqH6DLqtW37KGN\",\n    \"form_version_title\": \"demo-form\",\n    \"customer_id\": \"cZDmykupZkepax2I2Tk2V\",\n    \"answers\": [\n      {\n        \"question_id\": \"12004713-30e6-4564-806d-5516973ed9ef\",\n        \"value\": \"2026-09-23\",\n        \"file_refs\": null\n      },\n      {\n        \"question_id\": \"ac099dcd-8f86-4261-8e25-0c3e1927d8a2\",\n        \"value\": \"0 \\u2013 No blood seen\",\n        \"file_refs\": null\n      },\n      {\n        \"question_id\": \"d8209e1f-2e49-4687-bef6-27c90f61b9c8\",\n        \"value\": \"1 \\u2013 Mild disease\",\n        \"file_refs\": null\n      },\n      {\n        \"question_id\": \"83b56ed3-2525-4dba-8f3f-d9eb1e5432b4\",\n        \"value\": \"2\",\n        \"file_refs\": null\n      },\n      {\n        \"question_id\": \"cec05627-f19e-4c89-822c-ea17202ad506\",\n        \"value\": \"68.4\",\n        \"file_refs\": null\n      },\n      {\n        \"question_id\": \"890d0f14-cbb1-4668-895e-6b137167cd95\",\n        \"value\": \"118\",\n        \"file_refs\": null\n      },\n      {\n        \"question_id\": \"c3aed803-9dd9-4ed2-9006-c933091f35ea\",\n        \"value\": \"76\",\n        \"file_refs\": null\n      },\n      {\n        \"question_id\": \"b65b118a-0eab-4df5-af0a-0d4130dc2690\",\n        \"value\": \"72\",\n        \"file_refs\": null\n      },\n      {\n        \"question_id\": \"98992f1a-2a3a-4228-a8b5-2496e348a4ba\",\n        \"value\": \"36.7\",\n        \"file_refs\": null\n      },\n      {\n        \"question_id\": \"ebe30139-9fe4-45a1-b7c9-19872869dab1\",\n        \"value\": \"Mesalazine 2.4g/day, unchanged since Visit 2\",\n        \"file_refs\": null\n      },\n      {\n        \"question_id\": \"7820cd14-e97c-40ac-b251-4ef30df3fff4\",\n        \"value\": \"None reported\",\n        \"file_refs\": null\n      },\n      {\n        \"question_id\": \"16f095f7-33cb-409d-990c-24d5bde83436\",\n        \"value\": \"Yes\",\n        \"file_refs\": null\n      },\n      {\n        \"question_id\": \"ef374a50-abb2-46f4-b431-873385c79630\",\n        \"value\": \"0 -Normal \"\n      }\n    ],\n    \"status\": \"cda_reconciled\",\n    \"created_at\": \"2026-09-23T10:12:03.299636+00:00\",\n    \"submitted_at\": \"2026-09-23T10:18:47.703595+00:00\",\n    \"submitted_by_name\": null,\n    \"form_created_by_name\": null\n  },\n  \"questionId\": \"ef374a50-abb2-46f4-b431-873385c79630\"\n}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('status', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+       ""
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "12 AI check submission",
+   "request": {
+    "method": "POST",
+    "url": "{{baseUrl}}/v1/check/submission",
+    "header": [
+     {
+      "key": "X-API-Key",
+      "value": "{{apiKey}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"form\": {\n    \"id\": \"N8L9FVHpqH6DLqtW37KGN\",\n    \"title\": \"demo-form\",\n    \"description\": null,\n    \"sections\": [\n      {\n        \"id\": \"iHi12uHgx2sXMAKJJQOyj\",\n        \"title\": \"Section 1\",\n        \"description\": null,\n        \"questions\": [\n          {\n            \"id\": \"12004713-30e6-4564-806d-5516973ed9ef\",\n            \"type\": \"date\",\n            \"title\": \"Visit date\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": false,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": []\n            }\n          },\n          {\n            \"id\": \"ef374a50-abb2-46f4-b431-873385c79630\",\n            \"type\": \"dropdown\",\n            \"title\": \"Stool frequency subscore\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": [\n              {\n                \"id\": \"86cbc595-c01e-4905-8b33-19175cd4d31a\",\n                \"label\": \"0 -Normal \"\n              },\n              {\n                \"id\": \"42259207-e2a0-477d-908a-418c11f300bb\",\n                \"label\": \" 1 \"\n              },\n              {\n                \"id\": \"55fdf0df-c56c-4ecf-a931-6b7bf5906c2f\",\n                \"label\": \"2 \\u2013 \"\n              },\n              {\n                \"id\": \"ac00f8ce-549f-463a-879f-18d4f508fb23\",\n                \"label\": \">=3\"\n              }\n            ],\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": true,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": [\n                \"demo-protocol\"\n              ]\n            }\n          },\n          {\n            \"id\": \"ac099dcd-8f86-4261-8e25-0c3e1927d8a2\",\n            \"type\": \"dropdown\",\n            \"title\": \"Rectal bleeding subscore\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": [\n              {\n                \"id\": \"24f92aa3-f370-4a33-83b5-6eabbf27f6e8\",\n                \"label\": \"No blood seen\"\n              },\n              {\n                \"id\": \"422fcb9b-f955-4ac3-87d7-9a9b5b17879f\",\n                \"label\": \" Streaks of blood with stool\"\n              },\n              {\n                \"id\": \"8c72a2a0-9db9-4ad9-b3eb-6cb553dbe3c0\",\n                \"label\": \"Obvious blood with stool\"\n              },\n              {\n                \"id\": \"ffe9a73d-e9b4-4a09-b594-6a93e33bb968\",\n                \"label\": \" Blood alone passes\"\n              }\n            ],\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": true,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": [\n                \"AghSFNIS3OLDh7np3_6px\",\n                \"3uVvlfi5kZH93_3HFcXKV\"\n              ]\n            }\n          },\n          {\n            \"id\": \"d8209e1f-2e49-4687-bef6-27c90f61b9c8\",\n            \"type\": \"dropdown\",\n            \"title\": \"Physician's Global Assessment (PGA)\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": [\n              {\n                \"id\": \"149637da-5ec5-4462-b1ee-9335184f56c3\",\n                \"label\": \"Normal\"\n              },\n              {\n                \"id\": \"284fa0ee-f76f-4ca3-94f5-e325870d08e9\",\n                \"label\": \"Mild \"\n              },\n              {\n                \"id\": \"22d77fe2-e7ba-494a-b018-2a4ca0ccf513\",\n                \"label\": \" Moderate \"\n              },\n              {\n                \"id\": \"147ecb83-1aab-48ce-b6af-925e0333e182\",\n                \"label\": \"Severe \"\n              }\n            ],\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": true,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": [\n                \"AghSFNIS3OLDh7np3_6px\",\n                \"3uVvlfi5kZH93_3HFcXKV\"\n              ]\n            }\n          },\n          {\n            \"id\": \"83b56ed3-2525-4dba-8f3f-d9eb1e5432b4\",\n            \"type\": \"number\",\n            \"title\": \"9-point Partial Mayo Score (auto-sum of #2\\u20134)\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": true,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": [\n                \"AghSFNIS3OLDh7np3_6px\",\n                \"3uVvlfi5kZH93_3HFcXKV\"\n              ]\n            }\n          },\n          {\n            \"id\": \"cec05627-f19e-4c89-822c-ea17202ad506\",\n            \"type\": \"number\",\n            \"title\": \"Body weight (kg)\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": false,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": []\n            }\n          },\n          {\n            \"id\": \"890d0f14-cbb1-4668-895e-6b137167cd95\",\n            \"type\": \"number\",\n            \"title\": \"Systolic BP (mmHg)\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": false,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": []\n            }\n          },\n          {\n            \"id\": \"c3aed803-9dd9-4ed2-9006-c933091f35ea\",\n            \"type\": \"number\",\n            \"title\": \"Diastolic BP (mmHg)\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": false,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": []\n            }\n          },\n          {\n            \"id\": \"b65b118a-0eab-4df5-af0a-0d4130dc2690\",\n            \"type\": \"number\",\n            \"title\": \"Pulse (bpm)\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": false,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": []\n            }\n          },\n          {\n            \"id\": \"98992f1a-2a3a-4228-a8b5-2496e348a4ba\",\n            \"type\": \"number\",\n            \"title\": \"Body temperature (\\u00b0C)\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": false,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": []\n            }\n          },\n          {\n            \"id\": \"ebe30139-9fe4-45a1-b7c9-19872869dab1\",\n            \"type\": \"long_text\",\n            \"title\": \"Concomitant medications since last visit\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": false,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": []\n            }\n          },\n          {\n            \"id\": \"7820cd14-e97c-40ac-b251-4ef30df3fff4\",\n            \"type\": \"short_text\",\n            \"title\": \"Adverse events since last visit\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": true,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": [\n                \"AghSFNIS3OLDh7np3_6px\",\n                \"3uVvlfi5kZH93_3HFcXKV\"\n              ]\n            }\n          },\n          {\n            \"id\": \"16f095f7-33cb-409d-990c-24d5bde83436\",\n            \"type\": \"yes_no\",\n            \"title\": \"Patient diary returned?\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": false,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": []\n            }\n          }\n        ]\n      }\n    ],\n    \"status\": \"published\",\n    \"created_by\": \"1o-kyKUlXuQOAPtAQgQ-g\",\n    \"created_at\": \"2026-09-23T09:48:01.674431+00:00\",\n    \"updated_at\": \"2026-09-28T05:04:45.230897+00:00\",\n    \"require_source_document\": true,\n    \"created_by_name\": null,\n    \"consistency_rules\": [\n      {\n        \"id\": \"5884a50ddaed\",\n        \"kind\": \"date_not_after_submission\",\n        \"fields\": [\n          \"12004713-30e6-4564-806d-5516973ed9ef\"\n        ],\n        \"params\": {},\n        \"severity\": \"HIGH\",\n        \"message\": null,\n        \"attribute_to\": null,\n        \"status\": \"active\",\n        \"origin\": \"manual\",\n        \"evidence\": null\n      }\n    ]\n  },\n  \"submission\": {\n    \"id\": \"tKuPmCF3QZkQaPGV4iyS_\",\n    \"form_id\": \"N8L9FVHpqH6DLqtW37KGN\",\n    \"form_version_title\": \"demo-form\",\n    \"customer_id\": \"cZDmykupZkepax2I2Tk2V\",\n    \"answers\": [\n      {\n        \"question_id\": \"12004713-30e6-4564-806d-5516973ed9ef\",\n        \"value\": \"2026-09-23\",\n        \"file_refs\": null\n      },\n      {\n        \"question_id\": \"ac099dcd-8f86-4261-8e25-0c3e1927d8a2\",\n        \"value\": \"0 \\u2013 No blood seen\",\n        \"file_refs\": null\n      },\n      {\n        \"question_id\": \"d8209e1f-2e49-4687-bef6-27c90f61b9c8\",\n        \"value\": \"1 \\u2013 Mild disease\",\n        \"file_refs\": null\n      },\n      {\n        \"question_id\": \"83b56ed3-2525-4dba-8f3f-d9eb1e5432b4\",\n        \"value\": \"2\",\n        \"file_refs\": null\n      },\n      {\n        \"question_id\": \"cec05627-f19e-4c89-822c-ea17202ad506\",\n        \"value\": \"68.4\",\n        \"file_refs\": null\n      },\n      {\n        \"question_id\": \"890d0f14-cbb1-4668-895e-6b137167cd95\",\n        \"value\": \"118\",\n        \"file_refs\": null\n      },\n      {\n        \"question_id\": \"c3aed803-9dd9-4ed2-9006-c933091f35ea\",\n        \"value\": \"76\",\n        \"file_refs\": null\n      },\n      {\n        \"question_id\": \"b65b118a-0eab-4df5-af0a-0d4130dc2690\",\n        \"value\": \"72\",\n        \"file_refs\": null\n      },\n      {\n        \"question_id\": \"98992f1a-2a3a-4228-a8b5-2496e348a4ba\",\n        \"value\": \"36.7\",\n        \"file_refs\": null\n      },\n      {\n        \"question_id\": \"ebe30139-9fe4-45a1-b7c9-19872869dab1\",\n        \"value\": \"Mesalazine 2.4g/day, unchanged since Visit 2\",\n        \"file_refs\": null\n      },\n      {\n        \"question_id\": \"7820cd14-e97c-40ac-b251-4ef30df3fff4\",\n        \"value\": \"None reported\",\n        \"file_refs\": null\n      },\n      {\n        \"question_id\": \"16f095f7-33cb-409d-990c-24d5bde83436\",\n        \"value\": \"Yes\",\n        \"file_refs\": null\n      },\n      {\n        \"question_id\": \"ef374a50-abb2-46f4-b431-873385c79630\",\n        \"value\": \"0 -Normal \"\n      }\n    ],\n    \"status\": \"cda_reconciled\",\n    \"created_at\": \"2026-09-23T10:12:03.299636+00:00\",\n    \"submitted_at\": \"2026-09-23T10:18:47.703595+00:00\",\n    \"submitted_by_name\": null,\n    \"form_created_by_name\": null\n  }\n}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('status', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+       ""
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "13 Suggest hints",
+   "request": {
+    "method": "POST",
+    "url": "{{baseUrl}}/v1/suggest/form",
+    "header": [
+     {
+      "key": "X-API-Key",
+      "value": "{{apiKey}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"form\": {\n    \"id\": \"N8L9FVHpqH6DLqtW37KGN\",\n    \"title\": \"demo-form\",\n    \"description\": null,\n    \"sections\": [\n      {\n        \"id\": \"iHi12uHgx2sXMAKJJQOyj\",\n        \"title\": \"Section 1\",\n        \"description\": null,\n        \"questions\": [\n          {\n            \"id\": \"12004713-30e6-4564-806d-5516973ed9ef\",\n            \"type\": \"date\",\n            \"title\": \"Visit date\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": false,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": []\n            }\n          },\n          {\n            \"id\": \"ef374a50-abb2-46f4-b431-873385c79630\",\n            \"type\": \"dropdown\",\n            \"title\": \"Stool frequency subscore\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": [\n              {\n                \"id\": \"86cbc595-c01e-4905-8b33-19175cd4d31a\",\n                \"label\": \"0 -Normal \"\n              },\n              {\n                \"id\": \"42259207-e2a0-477d-908a-418c11f300bb\",\n                \"label\": \" 1 \"\n              },\n              {\n                \"id\": \"55fdf0df-c56c-4ecf-a931-6b7bf5906c2f\",\n                \"label\": \"2 \\u2013 \"\n              },\n              {\n                \"id\": \"ac00f8ce-549f-463a-879f-18d4f508fb23\",\n                \"label\": \">=3\"\n              }\n            ],\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": true,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": [\n                \"demo-protocol\"\n              ]\n            }\n          },\n          {\n            \"id\": \"ac099dcd-8f86-4261-8e25-0c3e1927d8a2\",\n            \"type\": \"dropdown\",\n            \"title\": \"Rectal bleeding subscore\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": [\n              {\n                \"id\": \"24f92aa3-f370-4a33-83b5-6eabbf27f6e8\",\n                \"label\": \"No blood seen\"\n              },\n              {\n                \"id\": \"422fcb9b-f955-4ac3-87d7-9a9b5b17879f\",\n                \"label\": \" Streaks of blood with stool\"\n              },\n              {\n                \"id\": \"8c72a2a0-9db9-4ad9-b3eb-6cb553dbe3c0\",\n                \"label\": \"Obvious blood with stool\"\n              },\n              {\n                \"id\": \"ffe9a73d-e9b4-4a09-b594-6a93e33bb968\",\n                \"label\": \" Blood alone passes\"\n              }\n            ],\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": true,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": [\n                \"AghSFNIS3OLDh7np3_6px\",\n                \"3uVvlfi5kZH93_3HFcXKV\"\n              ]\n            }\n          },\n          {\n            \"id\": \"d8209e1f-2e49-4687-bef6-27c90f61b9c8\",\n            \"type\": \"dropdown\",\n            \"title\": \"Physician's Global Assessment (PGA)\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": [\n              {\n                \"id\": \"149637da-5ec5-4462-b1ee-9335184f56c3\",\n                \"label\": \"Normal\"\n              },\n              {\n                \"id\": \"284fa0ee-f76f-4ca3-94f5-e325870d08e9\",\n                \"label\": \"Mild \"\n              },\n              {\n                \"id\": \"22d77fe2-e7ba-494a-b018-2a4ca0ccf513\",\n                \"label\": \" Moderate \"\n              },\n              {\n                \"id\": \"147ecb83-1aab-48ce-b6af-925e0333e182\",\n                \"label\": \"Severe \"\n              }\n            ],\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": true,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": [\n                \"AghSFNIS3OLDh7np3_6px\",\n                \"3uVvlfi5kZH93_3HFcXKV\"\n              ]\n            }\n          },\n          {\n            \"id\": \"83b56ed3-2525-4dba-8f3f-d9eb1e5432b4\",\n            \"type\": \"number\",\n            \"title\": \"9-point Partial Mayo Score (auto-sum of #2\\u20134)\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": true,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": [\n                \"AghSFNIS3OLDh7np3_6px\",\n                \"3uVvlfi5kZH93_3HFcXKV\"\n              ]\n            }\n          },\n          {\n            \"id\": \"cec05627-f19e-4c89-822c-ea17202ad506\",\n            \"type\": \"number\",\n            \"title\": \"Body weight (kg)\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": false,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": []\n            }\n          },\n          {\n            \"id\": \"890d0f14-cbb1-4668-895e-6b137167cd95\",\n            \"type\": \"number\",\n            \"title\": \"Systolic BP (mmHg)\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": false,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": []\n            }\n          },\n          {\n            \"id\": \"c3aed803-9dd9-4ed2-9006-c933091f35ea\",\n            \"type\": \"number\",\n            \"title\": \"Diastolic BP (mmHg)\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": false,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": []\n            }\n          },\n          {\n            \"id\": \"b65b118a-0eab-4df5-af0a-0d4130dc2690\",\n            \"type\": \"number\",\n            \"title\": \"Pulse (bpm)\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": false,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": []\n            }\n          },\n          {\n            \"id\": \"98992f1a-2a3a-4228-a8b5-2496e348a4ba\",\n            \"type\": \"number\",\n            \"title\": \"Body temperature (\\u00b0C)\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": false,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": []\n            }\n          },\n          {\n            \"id\": \"ebe30139-9fe4-45a1-b7c9-19872869dab1\",\n            \"type\": \"long_text\",\n            \"title\": \"Concomitant medications since last visit\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": false,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": []\n            }\n          },\n          {\n            \"id\": \"7820cd14-e97c-40ac-b251-4ef30df3fff4\",\n            \"type\": \"short_text\",\n            \"title\": \"Adverse events since last visit\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": true,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": [\n                \"AghSFNIS3OLDh7np3_6px\",\n                \"3uVvlfi5kZH93_3HFcXKV\"\n              ]\n            }\n          },\n          {\n            \"id\": \"16f095f7-33cb-409d-990c-24d5bde83436\",\n            \"type\": \"yes_no\",\n            \"title\": \"Patient diary returned?\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": false,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": []\n            }\n          }\n        ]\n      }\n    ],\n    \"status\": \"published\",\n    \"created_by\": \"1o-kyKUlXuQOAPtAQgQ-g\",\n    \"created_at\": \"2026-09-23T09:48:01.674431+00:00\",\n    \"updated_at\": \"2026-09-28T05:04:45.230897+00:00\",\n    \"require_source_document\": true,\n    \"created_by_name\": null,\n    \"consistency_rules\": [\n      {\n        \"id\": \"5884a50ddaed\",\n        \"kind\": \"date_not_after_submission\",\n        \"fields\": [\n          \"12004713-30e6-4564-806d-5516973ed9ef\"\n        ],\n        \"params\": {},\n        \"severity\": \"HIGH\",\n        \"message\": null,\n        \"attribute_to\": null,\n        \"status\": \"active\",\n        \"origin\": \"manual\",\n        \"evidence\": null\n      }\n    ],\n    \"protocolDocumentIds\": [\n      \"demo-protocol\"\n    ]\n  }\n}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('status', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+       ""
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "14 SDV upload (MedGemma vision)",
+   "request": {
+    "method": "POST",
+    "url": "{{baseUrl}}/v1/sdv/jobs",
+    "header": [
+     {
+      "key": "X-API-Key",
+      "value": "{{apiKey}}"
+     }
+    ],
+    "body": {
+     "mode": "formdata",
+     "formdata": [
+      {
+       "key": "file",
+       "type": "file",
+       "src": "demo_source.png"
+      },
+      {
+       "key": "mode",
+       "value": "vision",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('status', () => pm.expect(pm.response.code).to.be.oneOf([202]));",
+       "if (pm.response.code === 202) pm.collectionVariables.set('jobId', pm.response.json().id);"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "15 SDV job (resend until done)",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/v1/sdv/jobs/{{jobId}}",
+    "header": [
+     {
+      "key": "X-API-Key",
+      "value": "{{apiKey}}"
+     }
+    ]
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('status', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+       ""
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "16 SDV extract fields",
+   "request": {
+    "method": "POST",
+    "url": "{{baseUrl}}/v1/sdv/extract-fields",
+    "header": [
+     {
+      "key": "X-API-Key",
+      "value": "{{apiKey}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"ocrText\": \"Patient Age: 45\\nWeight: 70 kg\",\n  \"forceLlm\": true\n}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('status', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+       ""
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "17 SDV mapping",
+   "request": {
+    "method": "POST",
+    "url": "{{baseUrl}}/v1/sdv/mapping",
+    "header": [
+     {
+      "key": "X-API-Key",
+      "value": "{{apiKey}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"form\": {\n    \"id\": \"N8L9FVHpqH6DLqtW37KGN\",\n    \"title\": \"demo-form\",\n    \"description\": null,\n    \"sections\": [\n      {\n        \"id\": \"iHi12uHgx2sXMAKJJQOyj\",\n        \"title\": \"Section 1\",\n        \"description\": null,\n        \"questions\": [\n          {\n            \"id\": \"12004713-30e6-4564-806d-5516973ed9ef\",\n            \"type\": \"date\",\n            \"title\": \"Visit date\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": false,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": []\n            }\n          },\n          {\n            \"id\": \"ef374a50-abb2-46f4-b431-873385c79630\",\n            \"type\": \"dropdown\",\n            \"title\": \"Stool frequency subscore\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": [\n              {\n                \"id\": \"86cbc595-c01e-4905-8b33-19175cd4d31a\",\n                \"label\": \"0 -Normal \"\n              },\n              {\n                \"id\": \"42259207-e2a0-477d-908a-418c11f300bb\",\n                \"label\": \" 1 \"\n              },\n              {\n                \"id\": \"55fdf0df-c56c-4ecf-a931-6b7bf5906c2f\",\n                \"label\": \"2 \\u2013 \"\n              },\n              {\n                \"id\": \"ac00f8ce-549f-463a-879f-18d4f508fb23\",\n                \"label\": \">=3\"\n              }\n            ],\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": true,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": [\n                \"demo-protocol\"\n              ]\n            }\n          },\n          {\n            \"id\": \"ac099dcd-8f86-4261-8e25-0c3e1927d8a2\",\n            \"type\": \"dropdown\",\n            \"title\": \"Rectal bleeding subscore\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": [\n              {\n                \"id\": \"24f92aa3-f370-4a33-83b5-6eabbf27f6e8\",\n                \"label\": \"No blood seen\"\n              },\n              {\n                \"id\": \"422fcb9b-f955-4ac3-87d7-9a9b5b17879f\",\n                \"label\": \" Streaks of blood with stool\"\n              },\n              {\n                \"id\": \"8c72a2a0-9db9-4ad9-b3eb-6cb553dbe3c0\",\n                \"label\": \"Obvious blood with stool\"\n              },\n              {\n                \"id\": \"ffe9a73d-e9b4-4a09-b594-6a93e33bb968\",\n                \"label\": \" Blood alone passes\"\n              }\n            ],\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": true,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": [\n                \"AghSFNIS3OLDh7np3_6px\",\n                \"3uVvlfi5kZH93_3HFcXKV\"\n              ]\n            }\n          },\n          {\n            \"id\": \"d8209e1f-2e49-4687-bef6-27c90f61b9c8\",\n            \"type\": \"dropdown\",\n            \"title\": \"Physician's Global Assessment (PGA)\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": [\n              {\n                \"id\": \"149637da-5ec5-4462-b1ee-9335184f56c3\",\n                \"label\": \"Normal\"\n              },\n              {\n                \"id\": \"284fa0ee-f76f-4ca3-94f5-e325870d08e9\",\n                \"label\": \"Mild \"\n              },\n              {\n                \"id\": \"22d77fe2-e7ba-494a-b018-2a4ca0ccf513\",\n                \"label\": \" Moderate \"\n              },\n              {\n                \"id\": \"147ecb83-1aab-48ce-b6af-925e0333e182\",\n                \"label\": \"Severe \"\n              }\n            ],\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": true,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": [\n                \"AghSFNIS3OLDh7np3_6px\",\n                \"3uVvlfi5kZH93_3HFcXKV\"\n              ]\n            }\n          },\n          {\n            \"id\": \"83b56ed3-2525-4dba-8f3f-d9eb1e5432b4\",\n            \"type\": \"number\",\n            \"title\": \"9-point Partial Mayo Score (auto-sum of #2\\u20134)\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": true,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": [\n                \"AghSFNIS3OLDh7np3_6px\",\n                \"3uVvlfi5kZH93_3HFcXKV\"\n              ]\n            }\n          },\n          {\n            \"id\": \"cec05627-f19e-4c89-822c-ea17202ad506\",\n            \"type\": \"number\",\n            \"title\": \"Body weight (kg)\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": false,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": []\n            }\n          },\n          {\n            \"id\": \"890d0f14-cbb1-4668-895e-6b137167cd95\",\n            \"type\": \"number\",\n            \"title\": \"Systolic BP (mmHg)\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": false,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": []\n            }\n          },\n          {\n            \"id\": \"c3aed803-9dd9-4ed2-9006-c933091f35ea\",\n            \"type\": \"number\",\n            \"title\": \"Diastolic BP (mmHg)\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": false,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": []\n            }\n          },\n          {\n            \"id\": \"b65b118a-0eab-4df5-af0a-0d4130dc2690\",\n            \"type\": \"number\",\n            \"title\": \"Pulse (bpm)\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": false,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": []\n            }\n          },\n          {\n            \"id\": \"98992f1a-2a3a-4228-a8b5-2496e348a4ba\",\n            \"type\": \"number\",\n            \"title\": \"Body temperature (\\u00b0C)\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": false,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": []\n            }\n          },\n          {\n            \"id\": \"ebe30139-9fe4-45a1-b7c9-19872869dab1\",\n            \"type\": \"long_text\",\n            \"title\": \"Concomitant medications since last visit\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": false,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": []\n            }\n          },\n          {\n            \"id\": \"7820cd14-e97c-40ac-b251-4ef30df3fff4\",\n            \"type\": \"short_text\",\n            \"title\": \"Adverse events since last visit\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": true,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": [\n                \"AghSFNIS3OLDh7np3_6px\",\n                \"3uVvlfi5kZH93_3HFcXKV\"\n              ]\n            }\n          },\n          {\n            \"id\": \"16f095f7-33cb-409d-990c-24d5bde83436\",\n            \"type\": \"yes_no\",\n            \"title\": \"Patient diary returned?\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": false,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": []\n            }\n          }\n        ]\n      }\n    ],\n    \"status\": \"published\",\n    \"created_by\": \"1o-kyKUlXuQOAPtAQgQ-g\",\n    \"created_at\": \"2026-09-23T09:48:01.674431+00:00\",\n    \"updated_at\": \"2026-09-28T05:04:45.230897+00:00\",\n    \"require_source_document\": true,\n    \"created_by_name\": null,\n    \"consistency_rules\": [\n      {\n        \"id\": \"5884a50ddaed\",\n        \"kind\": \"date_not_after_submission\",\n        \"fields\": [\n          \"12004713-30e6-4564-806d-5516973ed9ef\"\n        ],\n        \"params\": {},\n        \"severity\": \"HIGH\",\n        \"message\": null,\n        \"attribute_to\": null,\n        \"status\": \"active\",\n        \"origin\": \"manual\",\n        \"evidence\": null\n      }\n    ]\n  },\n  \"extractedFields\": [\n    {\n      \"fieldName\": \"Patient Age\",\n      \"value\": \"45\"\n    }\n  ]\n}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('status', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+       ""
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "18 SDV reconcile",
+   "request": {
+    "method": "POST",
+    "url": "{{baseUrl}}/v1/sdv/reconcile",
+    "header": [
+     {
+      "key": "X-API-Key",
+      "value": "{{apiKey}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"form\": {\n    \"id\": \"N8L9FVHpqH6DLqtW37KGN\",\n    \"title\": \"demo-form\",\n    \"description\": null,\n    \"sections\": [\n      {\n        \"id\": \"iHi12uHgx2sXMAKJJQOyj\",\n        \"title\": \"Section 1\",\n        \"description\": null,\n        \"questions\": [\n          {\n            \"id\": \"12004713-30e6-4564-806d-5516973ed9ef\",\n            \"type\": \"date\",\n            \"title\": \"Visit date\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": false,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": []\n            }\n          },\n          {\n            \"id\": \"ef374a50-abb2-46f4-b431-873385c79630\",\n            \"type\": \"dropdown\",\n            \"title\": \"Stool frequency subscore\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": [\n              {\n                \"id\": \"86cbc595-c01e-4905-8b33-19175cd4d31a\",\n                \"label\": \"0 -Normal \"\n              },\n              {\n                \"id\": \"42259207-e2a0-477d-908a-418c11f300bb\",\n                \"label\": \" 1 \"\n              },\n              {\n                \"id\": \"55fdf0df-c56c-4ecf-a931-6b7bf5906c2f\",\n                \"label\": \"2 \\u2013 \"\n              },\n              {\n                \"id\": \"ac00f8ce-549f-463a-879f-18d4f508fb23\",\n                \"label\": \">=3\"\n              }\n            ],\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": true,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": [\n                \"demo-protocol\"\n              ]\n            }\n          },\n          {\n            \"id\": \"ac099dcd-8f86-4261-8e25-0c3e1927d8a2\",\n            \"type\": \"dropdown\",\n            \"title\": \"Rectal bleeding subscore\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": [\n              {\n                \"id\": \"24f92aa3-f370-4a33-83b5-6eabbf27f6e8\",\n                \"label\": \"No blood seen\"\n              },\n              {\n                \"id\": \"422fcb9b-f955-4ac3-87d7-9a9b5b17879f\",\n                \"label\": \" Streaks of blood with stool\"\n              },\n              {\n                \"id\": \"8c72a2a0-9db9-4ad9-b3eb-6cb553dbe3c0\",\n                \"label\": \"Obvious blood with stool\"\n              },\n              {\n                \"id\": \"ffe9a73d-e9b4-4a09-b594-6a93e33bb968\",\n                \"label\": \" Blood alone passes\"\n              }\n            ],\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": true,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": [\n                \"AghSFNIS3OLDh7np3_6px\",\n                \"3uVvlfi5kZH93_3HFcXKV\"\n              ]\n            }\n          },\n          {\n            \"id\": \"d8209e1f-2e49-4687-bef6-27c90f61b9c8\",\n            \"type\": \"dropdown\",\n            \"title\": \"Physician's Global Assessment (PGA)\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": [\n              {\n                \"id\": \"149637da-5ec5-4462-b1ee-9335184f56c3\",\n                \"label\": \"Normal\"\n              },\n              {\n                \"id\": \"284fa0ee-f76f-4ca3-94f5-e325870d08e9\",\n                \"label\": \"Mild \"\n              },\n              {\n                \"id\": \"22d77fe2-e7ba-494a-b018-2a4ca0ccf513\",\n                \"label\": \" Moderate \"\n              },\n              {\n                \"id\": \"147ecb83-1aab-48ce-b6af-925e0333e182\",\n                \"label\": \"Severe \"\n              }\n            ],\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": true,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": [\n                \"AghSFNIS3OLDh7np3_6px\",\n                \"3uVvlfi5kZH93_3HFcXKV\"\n              ]\n            }\n          },\n          {\n            \"id\": \"83b56ed3-2525-4dba-8f3f-d9eb1e5432b4\",\n            \"type\": \"number\",\n            \"title\": \"9-point Partial Mayo Score (auto-sum of #2\\u20134)\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": true,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": [\n                \"AghSFNIS3OLDh7np3_6px\",\n                \"3uVvlfi5kZH93_3HFcXKV\"\n              ]\n            }\n          },\n          {\n            \"id\": \"cec05627-f19e-4c89-822c-ea17202ad506\",\n            \"type\": \"number\",\n            \"title\": \"Body weight (kg)\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": false,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": []\n            }\n          },\n          {\n            \"id\": \"890d0f14-cbb1-4668-895e-6b137167cd95\",\n            \"type\": \"number\",\n            \"title\": \"Systolic BP (mmHg)\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": false,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": []\n            }\n          },\n          {\n            \"id\": \"c3aed803-9dd9-4ed2-9006-c933091f35ea\",\n            \"type\": \"number\",\n            \"title\": \"Diastolic BP (mmHg)\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": false,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": []\n            }\n          },\n          {\n            \"id\": \"b65b118a-0eab-4df5-af0a-0d4130dc2690\",\n            \"type\": \"number\",\n            \"title\": \"Pulse (bpm)\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": false,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": []\n            }\n          },\n          {\n            \"id\": \"98992f1a-2a3a-4228-a8b5-2496e348a4ba\",\n            \"type\": \"number\",\n            \"title\": \"Body temperature (\\u00b0C)\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": false,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": []\n            }\n          },\n          {\n            \"id\": \"ebe30139-9fe4-45a1-b7c9-19872869dab1\",\n            \"type\": \"long_text\",\n            \"title\": \"Concomitant medications since last visit\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": false,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": []\n            }\n          },\n          {\n            \"id\": \"7820cd14-e97c-40ac-b251-4ef30df3fff4\",\n            \"type\": \"short_text\",\n            \"title\": \"Adverse events since last visit\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": true,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": [\n                \"AghSFNIS3OLDh7np3_6px\",\n                \"3uVvlfi5kZH93_3HFcXKV\"\n              ]\n            }\n          },\n          {\n            \"id\": \"16f095f7-33cb-409d-990c-24d5bde83436\",\n            \"type\": \"yes_no\",\n            \"title\": \"Patient diary returned?\",\n            \"description\": null,\n            \"required\": true,\n            \"options\": null,\n            \"validation\": null,\n            \"ai_checker\": {\n              \"enabled\": false,\n              \"prompt\": \"\",\n              \"check_type\": \"compliance\",\n              \"strictness\": \"medium\",\n              \"confidence_threshold\": 0.7,\n              \"knowledge_base_ids\": []\n            }\n          }\n        ]\n      }\n    ],\n    \"status\": \"published\",\n    \"created_by\": \"1o-kyKUlXuQOAPtAQgQ-g\",\n    \"created_at\": \"2026-09-23T09:48:01.674431+00:00\",\n    \"updated_at\": \"2026-09-28T05:04:45.230897+00:00\",\n    \"require_source_document\": true,\n    \"created_by_name\": null,\n    \"consistency_rules\": [\n      {\n        \"id\": \"5884a50ddaed\",\n        \"kind\": \"date_not_after_submission\",\n        \"fields\": [\n          \"12004713-30e6-4564-806d-5516973ed9ef\"\n        ],\n        \"params\": {},\n        \"severity\": \"HIGH\",\n        \"message\": null,\n        \"attribute_to\": null,\n        \"status\": \"active\",\n        \"origin\": \"manual\",\n        \"evidence\": null\n      }\n    ]\n  },\n  \"submission\": {\n    \"id\": \"tKuPmCF3QZkQaPGV4iyS_\",\n    \"form_id\": \"N8L9FVHpqH6DLqtW37KGN\",\n    \"form_version_title\": \"demo-form\",\n    \"customer_id\": \"cZDmykupZkepax2I2Tk2V\",\n    \"answers\": [\n      {\n        \"question_id\": \"12004713-30e6-4564-806d-5516973ed9ef\",\n        \"value\": \"2026-09-23\",\n        \"file_refs\": null\n      },\n      {\n        \"question_id\": \"ac099dcd-8f86-4261-8e25-0c3e1927d8a2\",\n        \"value\": \"0 \\u2013 No blood seen\",\n        \"file_refs\": null\n      },\n      {\n        \"question_id\": \"d8209e1f-2e49-4687-bef6-27c90f61b9c8\",\n        \"value\": \"1 \\u2013 Mild disease\",\n        \"file_refs\": null\n      },\n      {\n        \"question_id\": \"83b56ed3-2525-4dba-8f3f-d9eb1e5432b4\",\n        \"value\": \"2\",\n        \"file_refs\": null\n      },\n      {\n        \"question_id\": \"cec05627-f19e-4c89-822c-ea17202ad506\",\n        \"value\": \"68.4\",\n        \"file_refs\": null\n      },\n      {\n        \"question_id\": \"890d0f14-cbb1-4668-895e-6b137167cd95\",\n        \"value\": \"118\",\n        \"file_refs\": null\n      },\n      {\n        \"question_id\": \"c3aed803-9dd9-4ed2-9006-c933091f35ea\",\n        \"value\": \"76\",\n        \"file_refs\": null\n      },\n      {\n        \"question_id\": \"b65b118a-0eab-4df5-af0a-0d4130dc2690\",\n        \"value\": \"72\",\n        \"file_refs\": null\n      },\n      {\n        \"question_id\": \"98992f1a-2a3a-4228-a8b5-2496e348a4ba\",\n        \"value\": \"36.7\",\n        \"file_refs\": null\n      },\n      {\n        \"question_id\": \"ebe30139-9fe4-45a1-b7c9-19872869dab1\",\n        \"value\": \"Mesalazine 2.4g/day, unchanged since Visit 2\",\n        \"file_refs\": null\n      },\n      {\n        \"question_id\": \"7820cd14-e97c-40ac-b251-4ef30df3fff4\",\n        \"value\": \"None reported\",\n        \"file_refs\": null\n      },\n      {\n        \"question_id\": \"16f095f7-33cb-409d-990c-24d5bde83436\",\n        \"value\": \"Yes\",\n        \"file_refs\": null\n      },\n      {\n        \"question_id\": \"ef374a50-abb2-46f4-b431-873385c79630\",\n        \"value\": \"0 -Normal \"\n      }\n    ],\n    \"status\": \"cda_reconciled\",\n    \"created_at\": \"2026-09-23T10:12:03.299636+00:00\",\n    \"submitted_at\": \"2026-09-23T10:18:47.703595+00:00\",\n    \"submitted_by_name\": null,\n    \"form_created_by_name\": null\n  },\n  \"ocrText\": \"Patient Age: 45\",\n  \"extractedFields\": [\n    {\n      \"fieldName\": \"Patient Age\",\n      \"value\": \"45\"\n    }\n  ]\n}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('status', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+       ""
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "19 Negative: no key",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/v1/documents",
+    "header": []
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('status', () => pm.expect(pm.response.code).to.be.oneOf([401]));",
+       ""
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+# secrets and local config
+.env
+.env.*
+!.env.example
+*LOGINS*
+*.pem
+*.key
+# runtime data (users, uploads, submissions, vector index, logs)
+/data/*
+!/data/protocol_rules/
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

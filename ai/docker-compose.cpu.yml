@@ -1,0 +1,17 @@
+# CPU only (development machines without an NVIDIA GPU):  docker compose -f docker-compose.yml -f docker-compose.cpu.yml up -d --build
+# Needs Docker Compose 2.24+ (the !reset tag). Inference on the CPU is many times slower.
+x-cpu: &cpu
+  image: ${LLAMA_IMAGE:-ghcr.io/ggml-org/llama.cpp:server}
+  deploy: !reset {}
+  environment: !reset {}
+services:
+  llm:
+    <<: *cpu
+    command: >
+      -m /models/medgemma.gguf --mmproj /models/mmproj.gguf --alias medgemma1.5
+      -ngl 0 -c ${LLM_CTX_TOTAL:-16384} -np ${LLM_PARALLEL:-1} -n 4096 --jinja --host 0.0.0.0 --port 8080
+  embed:
+    <<: *cpu
+    command: >
+      -m /models/embed.gguf --alias nomic-embed-text --embedding --pooling mean
+      -ngl 0 -c 8192 -b 8192 -ub 8192 --host 0.0.0.0 --port 8080

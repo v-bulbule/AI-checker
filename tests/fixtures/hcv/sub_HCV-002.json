@@ -1,0 +1,53 @@
+{
+  "id": "cNljijqhctsrM-AXCdgmg",
+  "form_id": "fpktvAY9QV_zJm6nupy9T",
+  "form_version_title": "HCV RNA Viral Load Assessment",
+  "customer_id": "dD0OmJXUED1Hy2s1Ec0vU",
+  "answers": [
+    {
+      "question_id": "1fd16ff8-c0b7-443a-b4aa-79c6e9308518",
+      "value": "2026-10-10",
+      "file_refs": null
+    },
+    {
+      "question_id": "110dafe6-a97d-458c-9d07-c0259d343aeb",
+      "value": "10:36",
+      "file_refs": null
+    },
+    {
+      "question_id": "1b8e83cc-f321-4e12-8a2f-f5b830d85819",
+      "value": "HCV-002",
+      "file_refs": null
+    },
+    {
+      "question_id": "d0f7c1cc-a268-4efa-9a5e-14975472268e",
+      "value": "Central Lab",
+      "file_refs": null
+    },
+    {
+      "question_id": "a9378efa-1871-494a-b275-df2ee75947a8",
+      "value": "2.0",
+      "file_refs": null
+    },
+    {
+      "question_id": "26820317-75a3-4c13-81c2-7dae82c07094",
+      "value": "COBAS  TaqMan HCV Test v2.0",
+      "file_refs": null
+    },
+    {
+      "question_id": "635cf6c0-5106-47ee-99af-c89799f34ea8",
+      "value": "Serum",
+      "file_refs": null
+    },
+    {
+      "question_id": "66687c6b-0e5e-4aaf-a96f-19a9cec8950b",
+      "value": "Collected",
+      "file_refs": null
+    }
+  ],
+  "status": "query_pending",
+  "created_at": "2026-12-08T09:06:50.696814+00:00",
+  "submitted_at": "2026-12-08T09:06:52.110425+00:00",
+  "submitted_by_name": null,
+  "form_created_by_name": null
+}

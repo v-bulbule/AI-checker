@@ -1,0 +1,1778 @@
+{
+ "pack_id": "PULSAR-UC201@1.0",
+ "protocol_id": "PULSAR-UC201",
+ "protocol_version": "1.0",
+ "description": "Structured rules for PULSAR-UC201 Protocol v1.0 (synthetic). Every rule quotes verbatim protocol text with its page; a rule is VERIFIED at run time only if that text is found on that page of the selected PDF.",
+ "identify_all_of": [
+  "PULSAR-UC201",
+  "Protocol Version 1.0"
+ ],
+ "roles": {
+  "subject.age": {
+   "labels": [
+    "Age (years)"
+   ]
+  },
+  "consent.date": {
+   "labels": [
+    "Date of informed consent"
+   ]
+  },
+  "screening.date": {
+   "labels": [
+    "Screening date"
+   ]
+  },
+  "uc.duration_months": {
+   "labels": [
+    "Ulcerative colitis diagnosis duration (months)"
+   ]
+  },
+  "mayo.full_total": {
+   "labels": [
+    "Full Mayo total score"
+   ]
+  },
+  "mayo.stool": {
+   "labels": [
+    "Stool frequency subscore"
+   ]
+  },
+  "mayo.bleeding": {
+   "labels": [
+    "Rectal bleeding subscore"
+   ]
+  },
+  "mayo.pga": {
+   "labels": [
+    "Physician global assessment"
+   ]
+  },
+  "endo.score": {
+   "labels": [
+    "Endoscopic subscore"
+   ]
+  },
+  "preg.status": {
+   "labels": [
+    "Pregnant or breastfeeding at screening"
+   ]
+  },
+  "washout.prohibited": {
+   "labels": [
+    "Prohibited biologic/small-molecule therapy within protocol washout"
+   ]
+  },
+  "vaccine.live": {
+   "labels": [
+    "Live/attenuated-live vaccine within 28 days before baseline"
+   ]
+  },
+  "cardio.event": {
+   "labels": [
+    "Acute coronary syndrome, myocardial infarction, or stroke within 6 months"
+   ]
+  },
+  "eligibility.decision": {
+   "labels": [
+    "Eligible for randomization"
+   ]
+  },
+  "lab.hgb": {
+   "labels": [
+    "Hemoglobin (g/dL)"
+   ]
+  },
+  "lab.plt": {
+   "labels": [
+    "Platelets (x10^9/L)"
+   ]
+  },
+  "lab.wbc": {
+   "labels": [
+    "WBC (x10^9/L)"
+   ]
+  },
+  "lab.alt": {
+   "labels": [
+    "ALT (U/L)"
+   ]
+  },
+  "lab.ast": {
+   "labels": [
+    "AST (U/L)"
+   ]
+  },
+  "lab.creat": {
+   "labels": [
+    "Creatinine (mg/dL)"
+   ]
+  },
+  "prednisone.dose": {
+   "labels": [
+    "Prednisone dose (mg/day)"
+   ]
+  },
+  "prednisone.stable": {
+   "labels": [
+    "Prednisone dose stable for at least 14 days"
+   ]
+  },
+  "baseline.date": {
+   "labels": [
+    "Baseline/Day 1 date"
+   ]
+  },
+  "visit.date": {
+   "labels": [
+    "Week 4 assessment date"
+   ]
+  },
+  "visit.status": {
+   "labels": [
+    "Visit status"
+   ]
+  },
+  "mayo.partial_total": {
+   "labels": [
+    "Partial Mayo total"
+   ]
+  },
+  "remission.flag": {
+   "labels": [
+    "Clinical remission flag"
+   ]
+  },
+  "response.flag": {
+   "labels": [
+    "Clinical response flag"
+   ]
+  },
+  "rescue.used": {
+   "labels": [
+    "Rescue medication used since baseline"
+   ]
+  },
+  "doses.expected": {
+   "labels": [
+    "Expected doses through Week 4"
+   ]
+  },
+  "doses.completed": {
+   "labels": [
+    "Completed doses through Week 4"
+   ]
+  },
+  "adherence.pct": {
+   "labels": [
+    "Adherence (%)"
+   ]
+  },
+  "ae.term": {
+   "labels": [
+    "Adverse event term"
+   ]
+  },
+  "ae.onset": {
+   "labels": [
+    "Onset date"
+   ]
+  },
+  "ae.resolution": {
+   "labels": [
+    "Resolution date"
+   ]
+  },
+  "ae.severity": {
+   "labels": [
+    "Severity"
+   ]
+  },
+  "ae.sae": {
+   "labels": [
+    "Serious adverse event (SAE)?"
+   ]
+  },
+  "ae.hospitalization": {
+   "labels": [
+    "Hospitalization required"
+   ]
+  },
+  "ae.lifethreat": {
+   "labels": [
+    "Life-threatening event"
+   ]
+  },
+  "ae.causality": {
+   "labels": [
+    "Relationship to study drug"
+   ]
+  },
+  "ae.action": {
+   "labels": [
+    "Action taken with study drug"
+   ]
+  },
+  "report.24h": {
+   "labels": [
+    "Event reported to safety process within 24 hours"
+   ]
+  },
+  "ae.narrative": {
+   "labels": [
+    "Event narrative"
+   ]
+  },
+  "ae.sae_rationale": {
+   "labels": [
+    "SAE rationale",
+    "Rationale for SAE classification"
+   ]
+  },
+  "ae.awareness_dt": {
+   "labels": [
+    "Date/time site became aware of event"
+   ]
+  },
+  "ae.report_dt": {
+   "labels": [
+    "Date/time event reported to safety process"
+   ]
+  }
+ },
+ "field_overrides": {},
+ "rules": [
+  {
+   "rule_id": "SYS-FUTURE-DATE:ae.onset",
+   "title": "No future dates: onset date",
+   "layer": "LAYER_1_DETERMINISTIC",
+   "kind": "future_date",
+   "roles": {
+    "ae.onset": ""
+   },
+   "params": {},
+   "form_title_any": [],
+   "attribute_to": "ae.onset",
+   "outcome_on_violation": "NEEDS_REVIEW",
+   "clinical_impact": "data_integrity",
+   "source": {
+    "protocol_id": "SYSTEM",
+    "protocol_version": "",
+    "section": "",
+    "page": null,
+    "source_text": "",
+    "verify_fragments": []
+   },
+   "system": true
+  },
+  {
+   "rule_id": "SYS-FUTURE-DATE:ae.resolution",
+   "title": "No future dates: resolution date",
+   "layer": "LAYER_1_DETERMINISTIC",
+   "kind": "future_date",
+   "roles": {
+    "ae.resolution": ""
+   },
+   "params": {},
+   "form_title_any": [],
+   "attribute_to": "ae.resolution",
+   "outcome_on_violation": "NEEDS_REVIEW",
+   "clinical_impact": "data_integrity",
+   "source": {
+    "protocol_id": "SYSTEM",
+    "protocol_version": "",
+    "section": "",
+    "page": null,
+    "source_text": "",
+    "verify_fragments": []
+   },
+   "system": true
+  },
+  {
+   "rule_id": "SYS-FUTURE-DATE:visit.date",
+   "title": "No future dates: visit date",
+   "layer": "LAYER_1_DETERMINISTIC",
+   "kind": "future_date",
+   "roles": {
+    "visit.date": ""
+   },
+   "params": {},
+   "form_title_any": [],
+   "attribute_to": "visit.date",
+   "outcome_on_violation": "NEEDS_REVIEW",
+   "clinical_impact": "data_integrity",
+   "source": {
+    "protocol_id": "SYSTEM",
+    "protocol_version": "",
+    "section": "",
+    "page": null,
+    "source_text": "",
+    "verify_fragments": []
+   },
+   "system": true
+  },
+  {
+   "rule_id": "SYS-FUTURE-DATE:consent.date",
+   "title": "No future dates: consent date",
+   "layer": "LAYER_1_DETERMINISTIC",
+   "kind": "future_date",
+   "roles": {
+    "consent.date": ""
+   },
+   "params": {},
+   "form_title_any": [],
+   "attribute_to": "consent.date",
+   "outcome_on_violation": "NEEDS_REVIEW",
+   "clinical_impact": "data_integrity",
+   "source": {
+    "protocol_id": "SYSTEM",
+    "protocol_version": "",
+    "section": "",
+    "page": null,
+    "source_text": "",
+    "verify_fragments": []
+   },
+   "system": true
+  },
+  {
+   "rule_id": "SYS-FUTURE-DATE:screening.date",
+   "title": "No future dates: screening date",
+   "layer": "LAYER_1_DETERMINISTIC",
+   "kind": "future_date",
+   "roles": {
+    "screening.date": ""
+   },
+   "params": {},
+   "form_title_any": [],
+   "attribute_to": "screening.date",
+   "outcome_on_violation": "NEEDS_REVIEW",
+   "clinical_impact": "data_integrity",
+   "source": {
+    "protocol_id": "SYSTEM",
+    "protocol_version": "",
+    "section": "",
+    "page": null,
+    "source_text": "",
+    "verify_fragments": []
+   },
+   "system": true
+  },
+  {
+   "rule_id": "I01",
+   "title": "Age 18-70 inclusive",
+   "layer": "LAYER_1_DETERMINISTIC",
+   "kind": "numeric_limit",
+   "roles": {
+    "subject.age": ""
+   },
+   "params": {
+    "min": 18,
+    "max": 70,
+    "related": [
+     "eligibility.decision"
+    ],
+    "requirement": "age must be 18 through 70 years inclusive at consent."
+   },
+   "form_title_any": [
+    "Screening"
+   ],
+   "attribute_to": "",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "eligibility",
+   "source": {
+    "protocol_id": "PULSAR-UC201",
+    "protocol_version": "1.0",
+    "section": "4.1 Inclusion criteria",
+    "page": 4,
+    "source_text": "Age 18 through 70 completed years inclusive at the time of consent.",
+    "verify_fragments": [
+     "Age 18 through 70 completed years inclusive at the time of consent."
+    ]
+   },
+   "system": false
+  },
+  {
+   "rule_id": "I02",
+   "title": "UC diagnosis >= 3 months",
+   "layer": "LAYER_1_DETERMINISTIC",
+   "kind": "numeric_limit",
+   "roles": {
+    "uc.duration_months": ""
+   },
+   "params": {
+    "min": 3,
+    "related": [
+     "eligibility.decision"
+    ],
+    "requirement": "documented ulcerative colitis diagnosis for at least 3 months before screening."
+   },
+   "form_title_any": [
+    "Screening"
+   ],
+   "attribute_to": "",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "eligibility",
+   "source": {
+    "protocol_id": "PULSAR-UC201",
+    "protocol_version": "1.0",
+    "section": "4.1 Inclusion criteria",
+    "page": 4,
+    "source_text": "Documented ulcerative colitis diagnosis for at least 3 months before screening.",
+    "verify_fragments": [
+     "Documented ulcerative colitis diagnosis for at least 3 months before screening."
+    ]
+   },
+   "system": false
+  },
+  {
+   "rule_id": "I03",
+   "title": "Baseline Full Mayo 6-12",
+   "layer": "LAYER_1_DETERMINISTIC",
+   "kind": "numeric_limit",
+   "roles": {
+    "mayo.full_total": ""
+   },
+   "params": {
+    "min": 6,
+    "max": 12,
+    "related": [
+     "eligibility.decision"
+    ],
+    "requirement": "baseline Full Mayo total score must be between 6 and 12 inclusive."
+   },
+   "form_title_any": [
+    "Screening"
+   ],
+   "attribute_to": "",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "eligibility",
+   "source": {
+    "protocol_id": "PULSAR-UC201",
+    "protocol_version": "1.0",
+    "section": "4.1 Inclusion criteria",
+    "page": 4,
+    "source_text": "Baseline Full Mayo total score between 6 and 12 inclusive.",
+    "verify_fragments": [
+     "Baseline Full Mayo total score between 6 and 12 inclusive."
+    ]
+   },
+   "system": false
+  },
+  {
+   "rule_id": "I04",
+   "title": "Baseline stool frequency >= 1",
+   "layer": "LAYER_1_DETERMINISTIC",
+   "kind": "numeric_limit",
+   "roles": {
+    "mayo.stool": ""
+   },
+   "params": {
+    "min": 1,
+    "related": [
+     "eligibility.decision"
+    ],
+    "requirement": "baseline stool-frequency subscore must be at least 1."
+   },
+   "form_title_any": [
+    "Screening"
+   ],
+   "attribute_to": "",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "eligibility",
+   "source": {
+    "protocol_id": "PULSAR-UC201",
+    "protocol_version": "1.0",
+    "section": "4.1 Inclusion criteria",
+    "page": 4,
+    "source_text": "Baseline stool-frequency subscore >=1.",
+    "verify_fragments": [
+     "Baseline stool-frequency subscore >=1."
+    ]
+   },
+   "system": false
+  },
+  {
+   "rule_id": "I05",
+   "title": "Baseline rectal bleeding >= 1",
+   "layer": "LAYER_1_DETERMINISTIC",
+   "kind": "numeric_limit",
+   "roles": {
+    "mayo.bleeding": ""
+   },
+   "params": {
+    "min": 1,
+    "related": [
+     "eligibility.decision"
+    ],
+    "requirement": "baseline rectal-bleeding subscore must be at least 1."
+   },
+   "form_title_any": [
+    "Screening"
+   ],
+   "attribute_to": "",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "eligibility",
+   "source": {
+    "protocol_id": "PULSAR-UC201",
+    "protocol_version": "1.0",
+    "section": "4.1 Inclusion criteria",
+    "page": 4,
+    "source_text": "Baseline rectal-bleeding subscore >=1.",
+    "verify_fragments": [
+     "Baseline rectal-bleeding subscore >=1."
+    ]
+   },
+   "system": false
+  },
+  {
+   "rule_id": "I06",
+   "title": "Baseline endoscopic subscore 2 or 3",
+   "layer": "LAYER_1_DETERMINISTIC",
+   "kind": "allowed_values",
+   "roles": {
+    "endo.score": ""
+   },
+   "params": {
+    "allowed": [
+     "2",
+     "3"
+    ],
+    "related": [
+     "eligibility.decision"
+    ],
+    "requirement": "baseline endoscopic subscore must be 2 or 3.",
+    "pass_note": "Endoscopic subscore {value} is one of the protocol-permitted values (2 or 3)."
+   },
+   "form_title_any": [
+    "Screening"
+   ],
+   "attribute_to": "",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "eligibility",
+   "source": {
+    "protocol_id": "PULSAR-UC201",
+    "protocol_version": "1.0",
+    "section": "4.1 Inclusion criteria",
+    "page": 4,
+    "source_text": "Baseline endoscopic subscore 2 or 3.",
+    "verify_fragments": [
+     "Baseline endoscopic subscore 2 or 3."
+    ]
+   },
+   "system": false
+  },
+  {
+   "rule_id": "I07:hgb",
+   "title": "Hemoglobin >= 9.0 g/dL",
+   "layer": "LAYER_1_DETERMINISTIC",
+   "kind": "numeric_limit",
+   "roles": {
+    "lab.hgb": ""
+   },
+   "params": {
+    "min": 9.0,
+    "related": [
+     "eligibility.decision"
+    ],
+    "requirement": "hemoglobin must be at least 9.0 g/dL."
+   },
+   "form_title_any": [
+    "Screening"
+   ],
+   "attribute_to": "",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "eligibility",
+   "source": {
+    "protocol_id": "PULSAR-UC201",
+    "protocol_version": "1.0",
+    "section": "4.1 Inclusion criteria",
+    "page": 4,
+    "source_text": "Hemoglobin >=9.0 g/dL; platelets >=100 x10^9/L; WBC >=3.0 x10^9/L.",
+    "verify_fragments": [
+     "Hemoglobin >=9.0 g/dL",
+     "platelets >=100 x10^9/L",
+     "WBC >=3.0 x10^9/L"
+    ]
+   },
+   "system": false
+  },
+  {
+   "rule_id": "I07:plt",
+   "title": "Platelets >= 100 x10^9/L",
+   "layer": "LAYER_1_DETERMINISTIC",
+   "kind": "numeric_limit",
+   "roles": {
+    "lab.plt": ""
+   },
+   "params": {
+    "min": 100,
+    "related": [
+     "eligibility.decision"
+    ],
+    "requirement": "platelets must be at least 100 x10^9/L."
+   },
+   "form_title_any": [
+    "Screening"
+   ],
+   "attribute_to": "",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "eligibility",
+   "source": {
+    "protocol_id": "PULSAR-UC201",
+    "protocol_version": "1.0",
+    "section": "4.1 Inclusion criteria",
+    "page": 4,
+    "source_text": "Hemoglobin >=9.0 g/dL; platelets >=100 x10^9/L; WBC >=3.0 x10^9/L.",
+    "verify_fragments": [
+     "Hemoglobin >=9.0 g/dL",
+     "platelets >=100 x10^9/L",
+     "WBC >=3.0 x10^9/L"
+    ]
+   },
+   "system": false
+  },
+  {
+   "rule_id": "I07:wbc",
+   "title": "WBC >= 3.0 x10^9/L",
+   "layer": "LAYER_1_DETERMINISTIC",
+   "kind": "numeric_limit",
+   "roles": {
+    "lab.wbc": ""
+   },
+   "params": {
+    "min": 3.0,
+    "related": [
+     "eligibility.decision"
+    ],
+    "requirement": "WBC must be at least 3.0 x10^9/L."
+   },
+   "form_title_any": [
+    "Screening"
+   ],
+   "attribute_to": "",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "eligibility",
+   "source": {
+    "protocol_id": "PULSAR-UC201",
+    "protocol_version": "1.0",
+    "section": "4.1 Inclusion criteria",
+    "page": 4,
+    "source_text": "Hemoglobin >=9.0 g/dL; platelets >=100 x10^9/L; WBC >=3.0 x10^9/L.",
+    "verify_fragments": [
+     "Hemoglobin >=9.0 g/dL",
+     "platelets >=100 x10^9/L",
+     "WBC >=3.0 x10^9/L"
+    ]
+   },
+   "system": false
+  },
+  {
+   "rule_id": "I08:alt",
+   "title": "ALT <= 2.5 x ULN",
+   "layer": "LAYER_1_DETERMINISTIC",
+   "kind": "numeric_limit",
+   "roles": {
+    "lab.alt": ""
+   },
+   "params": {
+    "max": 2.5,
+    "unit_basis": "xULN",
+    "related": [
+     "eligibility.decision"
+    ],
+    "requirement": "ALT must be at most 2.5 x local ULN."
+   },
+   "form_title_any": [
+    "Screening"
+   ],
+   "attribute_to": "",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "eligibility",
+   "source": {
+    "protocol_id": "PULSAR-UC201",
+    "protocol_version": "1.0",
+    "section": "4.1 Inclusion criteria",
+    "page": 4,
+    "source_text": "Serum creatinine <=1.5 x local ULN; ALT and AST each <=2.5 x local ULN.",
+    "verify_fragments": [
+     "Serum creatinine <=1.5 x local ULN; ALT and AST each <=2.5 x local ULN."
+    ]
+   },
+   "system": false
+  },
+  {
+   "rule_id": "I08:ast",
+   "title": "AST <= 2.5 x ULN",
+   "layer": "LAYER_1_DETERMINISTIC",
+   "kind": "numeric_limit",
+   "roles": {
+    "lab.ast": ""
+   },
+   "params": {
+    "max": 2.5,
+    "unit_basis": "xULN",
+    "related": [
+     "eligibility.decision"
+    ],
+    "requirement": "AST must be at most 2.5 x local ULN."
+   },
+   "form_title_any": [
+    "Screening"
+   ],
+   "attribute_to": "",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "eligibility",
+   "source": {
+    "protocol_id": "PULSAR-UC201",
+    "protocol_version": "1.0",
+    "section": "4.1 Inclusion criteria",
+    "page": 4,
+    "source_text": "Serum creatinine <=1.5 x local ULN; ALT and AST each <=2.5 x local ULN.",
+    "verify_fragments": [
+     "Serum creatinine <=1.5 x local ULN; ALT and AST each <=2.5 x local ULN."
+    ]
+   },
+   "system": false
+  },
+  {
+   "rule_id": "I08:creat",
+   "title": "Creatinine <= 1.5 x ULN",
+   "layer": "LAYER_1_DETERMINISTIC",
+   "kind": "numeric_limit",
+   "roles": {
+    "lab.creat": ""
+   },
+   "params": {
+    "max": 1.5,
+    "unit_basis": "xULN",
+    "related": [
+     "eligibility.decision"
+    ],
+    "requirement": "creatinine must be at most 1.5 x local ULN."
+   },
+   "form_title_any": [
+    "Screening"
+   ],
+   "attribute_to": "",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "eligibility",
+   "source": {
+    "protocol_id": "PULSAR-UC201",
+    "protocol_version": "1.0",
+    "section": "4.1 Inclusion criteria",
+    "page": 4,
+    "source_text": "Serum creatinine <=1.5 x local ULN; ALT and AST each <=2.5 x local ULN.",
+    "verify_fragments": [
+     "Serum creatinine <=1.5 x local ULN; ALT and AST each <=2.5 x local ULN."
+    ]
+   },
+   "system": false
+  },
+  {
+   "rule_id": "Q02:SF",
+   "title": "stool frequency subscore integer 0-3",
+   "layer": "LAYER_1_DETERMINISTIC",
+   "kind": "numeric_limit",
+   "roles": {
+    "mayo.stool": ""
+   },
+   "params": {
+    "min": 0,
+    "max": 3,
+    "requirement": "each component score must be an integer from 0 to 3."
+   },
+   "form_title_any": [],
+   "attribute_to": "",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "primary_efficacy",
+   "source": {
+    "protocol_id": "PULSAR-UC201",
+    "protocol_version": "1.0",
+    "section": "7.2 Cross-field consistency rules",
+    "page": 7,
+    "source_text": "Component scores must each be integers 0-3 and the textual descriptor must match the selected score.",
+    "verify_fragments": [
+     "Component scores must each be integers 0-3 and the textual descriptor must match the selected score."
+    ]
+   },
+   "system": false
+  },
+  {
+   "rule_id": "Q02:RB",
+   "title": "rectal bleeding subscore integer 0-3",
+   "layer": "LAYER_1_DETERMINISTIC",
+   "kind": "numeric_limit",
+   "roles": {
+    "mayo.bleeding": ""
+   },
+   "params": {
+    "min": 0,
+    "max": 3,
+    "requirement": "each component score must be an integer from 0 to 3."
+   },
+   "form_title_any": [],
+   "attribute_to": "",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "primary_efficacy",
+   "source": {
+    "protocol_id": "PULSAR-UC201",
+    "protocol_version": "1.0",
+    "section": "7.2 Cross-field consistency rules",
+    "page": 7,
+    "source_text": "Component scores must each be integers 0-3 and the textual descriptor must match the selected score.",
+    "verify_fragments": [
+     "Component scores must each be integers 0-3 and the textual descriptor must match the selected score."
+    ]
+   },
+   "system": false
+  },
+  {
+   "rule_id": "Q02:PGA",
+   "title": "physician global assessment subscore integer 0-3",
+   "layer": "LAYER_1_DETERMINISTIC",
+   "kind": "numeric_limit",
+   "roles": {
+    "mayo.pga": ""
+   },
+   "params": {
+    "min": 0,
+    "max": 3,
+    "requirement": "each component score must be an integer from 0 to 3."
+   },
+   "form_title_any": [],
+   "attribute_to": "",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "primary_efficacy",
+   "source": {
+    "protocol_id": "PULSAR-UC201",
+    "protocol_version": "1.0",
+    "section": "7.2 Cross-field consistency rules",
+    "page": 7,
+    "source_text": "Component scores must each be integers 0-3 and the textual descriptor must match the selected score.",
+    "verify_fragments": [
+     "Component scores must each be integers 0-3 and the textual descriptor must match the selected score."
+    ]
+   },
+   "system": false
+  },
+  {
+   "rule_id": "7.1:range",
+   "title": "Partial Mayo total 0-9",
+   "layer": "LAYER_1_DETERMINISTIC",
+   "kind": "numeric_limit",
+   "roles": {
+    "mayo.partial_total": ""
+   },
+   "params": {
+    "min": 0,
+    "max": 9,
+    "requirement": "the Partial Mayo total must fall between 0 and 9."
+   },
+   "form_title_any": [],
+   "attribute_to": "",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "primary_efficacy",
+   "source": {
+    "protocol_id": "PULSAR-UC201",
+    "protocol_version": "1.0",
+    "section": "7.1 Partial Mayo components",
+    "page": 7,
+    "source_text": "The total is the arithmetic sum of the three component scores and therefore must fall between 0 and 9.",
+    "verify_fragments": [
+     "The total is the arithmetic sum of the three component scores and therefore must fall between 0 and 9."
+    ]
+   },
+   "system": false
+  },
+  {
+   "rule_id": "D02",
+   "title": "Adherence 0-100%",
+   "layer": "LAYER_1_DETERMINISTIC",
+   "kind": "numeric_limit",
+   "roles": {
+    "adherence.pct": ""
+   },
+   "params": {
+    "min": 0,
+    "max": 100,
+    "requirement": "adherence is a percentage; a value above 100% is not valid."
+   },
+   "form_title_any": [],
+   "attribute_to": "",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "data_integrity",
+   "source": {
+    "protocol_id": "PULSAR-UC201",
+    "protocol_version": "1.0",
+    "section": "5.5 Adherence",
+    "page": 5,
+    "source_text": "A value above 100% is not valid.",
+    "verify_fragments": [
+     "A value above 100% is not valid."
+    ]
+   },
+   "system": false
+  },
+  {
+   "rule_id": "5.3:prednisone",
+   "title": "Prednisone <= 20 mg/day at baseline",
+   "layer": "LAYER_1_DETERMINISTIC",
+   "kind": "numeric_limit",
+   "roles": {
+    "prednisone.dose": ""
+   },
+   "params": {
+    "max": 20,
+    "related": [
+     "eligibility.decision"
+    ],
+    "requirement": "systemic corticosteroid above 20 mg/day prednisone-equivalent at baseline is not permitted."
+   },
+   "form_title_any": [
+    "Screening"
+   ],
+   "attribute_to": "",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "eligibility",
+   "source": {
+    "protocol_id": "PULSAR-UC201",
+    "protocol_version": "1.0",
+    "section": "5.3 Prohibited or restricted therapy",
+    "page": 5,
+    "source_text": "High-dose systemic corticosteroids >20 mg/day prednisone-equivalent at baseline are not permitted.",
+    "verify_fragments": [
+     "High-dose systemic corticosteroids >20 mg/day prednisone-equivalent at baseline are not permitted."
+    ]
+   },
+   "system": false
+  },
+  {
+   "rule_id": "Q06:W4",
+   "title": "Week 4 visit window (Day 26-32)",
+   "layer": "LAYER_1_DETERMINISTIC",
+   "kind": "visit_window",
+   "roles": {
+    "baseline.date": "",
+    "visit.date": ""
+   },
+   "params": {
+    "anchor_role": "baseline.date",
+    "visit_role": "visit.date",
+    "nominal_day": 29,
+    "window_minus": 3,
+    "window_plus": 3,
+    "status_role": "visit.status",
+    "deviation_values": [
+     "Completed out of window"
+    ],
+    "requirement": "the Week 4 assessment must fall in Day 26-32 (Day 1 = baseline date) unless a protocol deviation is documented."
+   },
+   "form_title_any": [
+    "Week 4"
+   ],
+   "attribute_to": "",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "primary_efficacy",
+   "source": {
+    "protocol_id": "PULSAR-UC201",
+    "protocol_version": "1.0",
+    "section": "3.2 Protocol Timing Windows",
+    "page": 3,
+    "source_text": "Table row - Visit: Week 4 | Nominal time: Day 29 | Allowed window: Day 26-32",
+    "verify_fragments": [
+     "Week 4",
+     "Day 29",
+     "Day 26-32"
+    ]
+   },
+   "system": false
+  },
+  {
+   "rule_id": "E06",
+   "title": "Exclusion E06 vs eligibility decision",
+   "layer": "LAYER_2_CROSS_FIELD",
+   "kind": "conditional",
+   "roles": {
+    "preg.status": "",
+    "eligibility.decision": ""
+   },
+   "params": {
+    "when": [
+     {
+      "role": "preg.status",
+      "op": "truthy"
+     }
+    ],
+    "violate_any": [
+     {
+      "role": "eligibility.decision",
+      "op": "truthy"
+     }
+    ],
+    "requirement": "pregnancy or breastfeeding excludes the participant.",
+    "describe_template": "{ants}, but {viol}; an applicable exclusion criterion means the participant is not eligible.",
+    "root_cause": "excl-E06"
+   },
+   "form_title_any": [
+    "Screening"
+   ],
+   "attribute_to": "eligibility.decision",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "eligibility",
+   "source": {
+    "protocol_id": "PULSAR-UC201",
+    "protocol_version": "1.0",
+    "section": "4.2 Exclusion criteria",
+    "page": 4,
+    "source_text": "Pregnancy or breastfeeding, or a positive pregnancy test when testing is required by local practice.",
+    "verify_fragments": [
+     "Pregnancy or breastfeeding, or a positive pregnancy test when testing is required by local practice."
+    ]
+   },
+   "system": false
+  },
+  {
+   "rule_id": "E03",
+   "title": "Exclusion E03 vs eligibility decision",
+   "layer": "LAYER_2_CROSS_FIELD",
+   "kind": "conditional",
+   "roles": {
+    "washout.prohibited": "",
+    "eligibility.decision": ""
+   },
+   "params": {
+    "when": [
+     {
+      "role": "washout.prohibited",
+      "op": "truthy"
+     }
+    ],
+    "violate_any": [
+     {
+      "role": "eligibility.decision",
+      "op": "truthy"
+     }
+    ],
+    "requirement": "exposure to a prohibited therapy within the washout period excludes the participant.",
+    "describe_template": "{ants}, but {viol}; an applicable exclusion criterion means the participant is not eligible.",
+    "root_cause": "excl-E03"
+   },
+   "form_title_any": [
+    "Screening"
+   ],
+   "attribute_to": "eligibility.decision",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "eligibility",
+   "source": {
+    "protocol_id": "PULSAR-UC201",
+    "protocol_version": "1.0",
+    "section": "4.2 Exclusion criteria",
+    "page": 4,
+    "source_text": "Exposure to a prohibited biologic or small-molecule therapy within the protocol washout period.",
+    "verify_fragments": [
+     "Exposure to a prohibited biologic or small-molecule therapy within the protocol washout period."
+    ]
+   },
+   "system": false
+  },
+  {
+   "rule_id": "E07",
+   "title": "Exclusion E07 vs eligibility decision",
+   "layer": "LAYER_2_CROSS_FIELD",
+   "kind": "conditional",
+   "roles": {
+    "vaccine.live": "",
+    "eligibility.decision": ""
+   },
+   "params": {
+    "when": [
+     {
+      "role": "vaccine.live",
+      "op": "truthy"
+     }
+    ],
+    "violate_any": [
+     {
+      "role": "eligibility.decision",
+      "op": "truthy"
+     }
+    ],
+    "requirement": "a live/attenuated-live vaccine within 28 days before baseline excludes the participant.",
+    "describe_template": "{ants}, but {viol}; an applicable exclusion criterion means the participant is not eligible.",
+    "root_cause": "excl-E07"
+   },
+   "form_title_any": [
+    "Screening"
+   ],
+   "attribute_to": "eligibility.decision",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "eligibility",
+   "source": {
+    "protocol_id": "PULSAR-UC201",
+    "protocol_version": "1.0",
+    "section": "4.2 Exclusion criteria",
+    "page": 4,
+    "source_text": "Live or attenuated-live vaccine within 28 days before baseline or planned during treatment.",
+    "verify_fragments": [
+     "Live or attenuated-live vaccine within 28 days before baseline or planned during treatment."
+    ]
+   },
+   "system": false
+  },
+  {
+   "rule_id": "E08",
+   "title": "Exclusion E08 vs eligibility decision",
+   "layer": "LAYER_2_CROSS_FIELD",
+   "kind": "conditional",
+   "roles": {
+    "cardio.event": "",
+    "eligibility.decision": ""
+   },
+   "params": {
+    "when": [
+     {
+      "role": "cardio.event",
+      "op": "truthy"
+     }
+    ],
+    "violate_any": [
+     {
+      "role": "eligibility.decision",
+      "op": "truthy"
+     }
+    ],
+    "requirement": "acute coronary syndrome, myocardial infarction or stroke within 6 months before screening excludes the participant.",
+    "describe_template": "{ants}, but {viol}; an applicable exclusion criterion means the participant is not eligible.",
+    "root_cause": "excl-E08"
+   },
+   "form_title_any": [
+    "Screening"
+   ],
+   "attribute_to": "eligibility.decision",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "eligibility",
+   "source": {
+    "protocol_id": "PULSAR-UC201",
+    "protocol_version": "1.0",
+    "section": "4.2 Exclusion criteria",
+    "page": 4,
+    "source_text": "Acute coronary syndrome, myocardial infarction, or stroke within 6 months before screening.",
+    "verify_fragments": [
+     "Acute coronary syndrome, myocardial infarction, or stroke within 6 months before screening."
+    ]
+   },
+   "system": false
+  },
+  {
+   "rule_id": "Q01",
+   "title": "Partial Mayo total = sum of components",
+   "layer": "LAYER_2_CROSS_FIELD",
+   "kind": "sum_equals",
+   "roles": {
+    "mayo.partial_total": "",
+    "mayo.stool": "",
+    "mayo.bleeding": "",
+    "mayo.pga": ""
+   },
+   "params": {
+    "target": "mayo.partial_total",
+    "parts": [
+     "mayo.stool",
+     "mayo.bleeding",
+     "mayo.pga"
+    ],
+    "related": [
+     "response.flag"
+    ],
+    "requirement": "the Partial Mayo total must equal stool frequency + rectal bleeding + physician global assessment."
+   },
+   "form_title_any": [],
+   "attribute_to": "",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "primary_efficacy",
+   "source": {
+    "protocol_id": "PULSAR-UC201",
+    "protocol_version": "1.0",
+    "section": "7.2 Cross-field consistency rules",
+    "page": 7,
+    "source_text": "Q01. Partial Mayo total must equal stool frequency + rectal bleeding + physician global assessment.",
+    "verify_fragments": [
+     "Q01. Partial Mayo total must equal stool frequency + rectal bleeding + physician global assessment."
+    ]
+   },
+   "system": false
+  },
+  {
+   "rule_id": "Q04",
+   "title": "Remission flag vs Partial Mayo",
+   "layer": "LAYER_2_CROSS_FIELD",
+   "kind": "conditional",
+   "roles": {
+    "remission.flag": "",
+    "mayo.partial_total": "",
+    "mayo.stool": "",
+    "mayo.bleeding": "",
+    "mayo.pga": ""
+   },
+   "params": {
+    "when": [
+     {
+      "role": "remission.flag",
+      "op": "truthy"
+     }
+    ],
+    "violate_any": [
+     {
+      "role": "mayo.partial_total",
+      "op": "gt",
+      "value": 2
+     },
+     {
+      "role": "mayo.stool",
+      "op": "gt",
+      "value": 1
+     },
+     {
+      "role": "mayo.bleeding",
+      "op": "gt",
+      "value": 1
+     },
+     {
+      "role": "mayo.pga",
+      "op": "gt",
+      "value": 1
+     }
+    ],
+    "requirement": "remission requires a Partial Mayo total of 2 or less with no component above 1.",
+    "describe_template": "{ants}, but {viol}; remission requires a Partial Mayo total of 2 or less with no component above 1."
+   },
+   "form_title_any": [],
+   "attribute_to": "remission.flag",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "primary_efficacy",
+   "source": {
+    "protocol_id": "PULSAR-UC201",
+    "protocol_version": "1.0",
+    "section": "7.2 Cross-field consistency rules",
+    "page": 7,
+    "source_text": "Q04. A remission flag cannot be 'Yes' when the Partial Mayo total is >2 or when any component is >1.",
+    "verify_fragments": [
+     "Q04. A remission flag cannot be 'Yes' when the Partial Mayo total is >2 or when any component is >1."
+    ]
+   },
+   "system": false
+  },
+  {
+   "rule_id": "Q05",
+   "title": "Response claim needs rescue-therapy history",
+   "layer": "LAYER_2_CROSS_FIELD",
+   "kind": "conditional",
+   "roles": {
+    "response.flag": "",
+    "rescue.used": ""
+   },
+   "params": {
+    "when": [
+     {
+      "role": "response.flag",
+      "op": "truthy"
+     }
+    ],
+    "violate_any": [
+     {
+      "role": "rescue.used",
+      "op": "empty"
+     }
+    ],
+    "requirement": "a response claim must document rescue-therapy history.",
+    "describe_template": "{ants}, but \"Rescue medication used since baseline\" is blank."
+   },
+   "form_title_any": [],
+   "attribute_to": "rescue.used",
+   "outcome_on_violation": "NEEDS_REVIEW",
+   "clinical_impact": "primary_efficacy",
+   "source": {
+    "protocol_id": "PULSAR-UC201",
+    "protocol_version": "1.0",
+    "section": "7.2 Cross-field consistency rules",
+    "page": 7,
+    "source_text": "Q05. Rescue-medication use must be considered when interpreting the disease assessment; a response claim without documenting rescue therapy history is incomplete.",
+    "verify_fragments": [
+     "Q05. Rescue-medication use must be considered when interpreting the disease assessment; a response claim without documenting rescue therapy history is incomplete."
+    ]
+   },
+   "system": false
+  },
+  {
+   "rule_id": "5.5:calc",
+   "title": "Adherence % = completed / expected x 100",
+   "layer": "LAYER_2_CROSS_FIELD",
+   "kind": "ratio_pct",
+   "roles": {
+    "adherence.pct": "",
+    "doses.completed": "",
+    "doses.expected": ""
+   },
+   "params": {
+    "pct": "adherence.pct",
+    "num": "doses.completed",
+    "den": "doses.expected",
+    "tolerance": 0.5
+   },
+   "form_title_any": [],
+   "attribute_to": "",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "data_integrity",
+   "source": {
+    "protocol_id": "PULSAR-UC201",
+    "protocol_version": "1.0",
+    "section": "5.5 Adherence",
+    "page": 5,
+    "source_text": "Adherence percentage is calculated as completed administrations divided by expected administrations at the assessment time, expressed as a percentage.",
+    "verify_fragments": [
+     "Adherence percentage is calculated as completed administrations divided by expected administrations at the assessment time, expressed as a percentage."
+    ]
+   },
+   "system": false
+  },
+  {
+   "rule_id": "5.2:prednisone-stable",
+   "title": "Prednisone must be stable >= 14 days",
+   "layer": "LAYER_2_CROSS_FIELD",
+   "kind": "conditional",
+   "roles": {
+    "prednisone.dose": "",
+    "prednisone.stable": ""
+   },
+   "params": {
+    "when": [
+     {
+      "role": "prednisone.dose",
+      "op": "gt",
+      "value": 0
+     }
+    ],
+    "violate_any": [
+     {
+      "role": "prednisone.stable",
+      "op": "falsy"
+     }
+    ],
+    "related": [
+     "eligibility.decision"
+    ],
+    "requirement": "oral prednisone is permitted only at a stable dose for at least 14 days before baseline.",
+    "describe_template": "{ants}, but {viol}."
+   },
+   "form_title_any": [
+    "Screening"
+   ],
+   "attribute_to": "prednisone.stable",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "eligibility",
+   "source": {
+    "protocol_id": "PULSAR-UC201",
+    "protocol_version": "1.0",
+    "section": "5.2 Permitted background therapy",
+    "page": 5,
+    "source_text": "Oral prednisone is permitted at a stable dose of <=20 mg/day for at least 14 days before baseline",
+    "verify_fragments": [
+     "Oral prednisone is permitted at a stable dose of <=20 mg/day for at least 14 days before baseline"
+    ]
+   },
+   "system": false
+  },
+  {
+   "rule_id": "AI04:consent",
+   "title": "Consent on/before screening visit",
+   "layer": "LAYER_2_CROSS_FIELD",
+   "kind": "date_order",
+   "roles": {
+    "consent.date": "",
+    "screening.date": ""
+   },
+   "params": {
+    "earlier_role": "consent.date",
+    "later_role": "screening.date",
+    "requirement": "informed consent must be obtained before screening procedures."
+   },
+   "form_title_any": [
+    "Screening"
+   ],
+   "attribute_to": "",
+   "outcome_on_violation": "NEEDS_REVIEW",
+   "clinical_impact": "consent",
+   "source": {
+    "protocol_id": "PULSAR-UC201",
+    "protocol_version": "1.0",
+    "section": "9.3 AI checker behavior",
+    "page": 9,
+    "source_text": "AI04. Raise a potential issue when chronology is impossible, such as resolution before onset or a visit before consent.",
+    "verify_fragments": [
+     "AI04. Raise a potential issue when chronology is impossible, such as resolution before onset or a visit before consent."
+    ]
+   },
+   "system": false
+  },
+  {
+   "rule_id": "Q08",
+   "title": "Resolution date cannot precede onset date",
+   "layer": "LAYER_2_CROSS_FIELD",
+   "kind": "date_order",
+   "roles": {
+    "ae.onset": "",
+    "ae.resolution": ""
+   },
+   "params": {
+    "earlier_role": "ae.onset",
+    "later_role": "ae.resolution",
+    "requirement": "the resolution date cannot be before the onset date."
+   },
+   "form_title_any": [],
+   "attribute_to": "",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "safety_reporting",
+   "source": {
+    "protocol_id": "PULSAR-UC201",
+    "protocol_version": "1.0",
+    "section": "8.3 Safety consistency checks",
+    "page": 8,
+    "source_text": "Q08. Resolution date cannot precede onset date.",
+    "verify_fragments": [
+     "Q08. Resolution date cannot precede onset date."
+    ]
+   },
+   "system": false
+  },
+  {
+   "rule_id": "Q07",
+   "title": "Hospitalization vs SAE classification",
+   "layer": "LAYER_2_CROSS_FIELD",
+   "kind": "conditional",
+   "roles": {
+    "ae.hospitalization": "",
+    "ae.sae": ""
+   },
+   "params": {
+    "when": [
+     {
+      "role": "ae.hospitalization",
+      "op": "truthy"
+     }
+    ],
+    "violate_any": [
+     {
+      "role": "ae.sae",
+      "op": "falsy"
+     }
+    ],
+    "exception_role": "ae.sae_rationale",
+    "root_cause": "hosp-vs-sae",
+    "related": [
+     "ae.narrative"
+    ],
+    "requirement": "if hospitalization is Yes, SAE should not be recorded as No without an explicit documented rationale.",
+    "describe_template": "{ants}, but {viol}; no documented rationale was found.",
+    "ask": "Please confirm the seriousness classification, or document the rationale if the hospitalization does not make this event serious."
+   },
+   "form_title_any": [],
+   "attribute_to": "ae.sae",
+   "outcome_on_violation": "NEEDS_REVIEW",
+   "clinical_impact": "safety_reporting",
+   "source": {
+    "protocol_id": "PULSAR-UC201",
+    "protocol_version": "1.0",
+    "section": "8.3 Safety consistency checks",
+    "page": 8,
+    "source_text": "Q07. If hospitalization = Yes, SAE should not be recorded as No without an explicit documented rationale.",
+    "verify_fragments": [
+     "Q07. If hospitalization = Yes, SAE should not be recorded as No without an explicit documented rationale."
+    ]
+   },
+   "system": false
+  },
+  {
+   "rule_id": "Q07:narrative",
+   "title": "Narrative describes hospitalization while SAE = No",
+   "layer": "LAYER_2_CROSS_FIELD",
+   "kind": "narrative",
+   "roles": {
+    "ae.narrative": "",
+    "ae.sae": ""
+   },
+   "params": {
+    "narrative_role": "ae.narrative",
+    "concept": "hospitalization",
+    "flag": {
+     "role": "ae.sae",
+     "op": "falsy"
+    },
+    "root_cause": "hosp-vs-sae",
+    "related": [
+     "ae.hospitalization"
+    ],
+    "requirement": "hospitalization is evidence relevant to seriousness and must be consistent with the SAE field.",
+    "describe_template": "The \"{narrative}\" describes hospitalization (\"{clause}\") while \"Serious adverse event (SAE)?\" is {value}.",
+    "ask": "Please confirm the seriousness classification, or document the rationale if the hospitalization does not make this event serious.",
+    "pass_note": "The narrative does not describe a hospitalization that conflicts with the SAE field."
+   },
+   "form_title_any": [],
+   "attribute_to": "ae.sae",
+   "outcome_on_violation": "NEEDS_REVIEW",
+   "clinical_impact": "safety_reporting",
+   "source": {
+    "protocol_id": "PULSAR-UC201",
+    "protocol_version": "1.0",
+    "section": "8.2 Adverse event data model",
+    "page": 8,
+    "source_text": "A hospitalization is evidence relevant to seriousness and must be consistent with the SAE field.",
+    "verify_fragments": [
+     "A hospitalization is evidence relevant to seriousness and must be consistent with the SAE field."
+    ]
+   },
+   "system": false
+  },
+  {
+   "rule_id": "AI05:life-threatening",
+   "title": "Life-threatening event vs SAE classification",
+   "layer": "LAYER_2_CROSS_FIELD",
+   "kind": "conditional",
+   "roles": {
+    "ae.lifethreat": "",
+    "ae.sae": ""
+   },
+   "params": {
+    "when": [
+     {
+      "role": "ae.lifethreat",
+      "op": "truthy"
+     }
+    ],
+    "violate_any": [
+     {
+      "role": "ae.sae",
+      "op": "falsy"
+     }
+    ],
+    "root_cause": "lt-vs-sae",
+    "requirement": "a life-threatening event is an SAE criterion, so the SAE field should be consistent with it.",
+    "describe_template": "{ants}, but {viol}; a life-threatening event is a protocol SAE criterion."
+   },
+   "form_title_any": [],
+   "attribute_to": "ae.sae",
+   "outcome_on_violation": "NEEDS_REVIEW",
+   "clinical_impact": "safety_reporting",
+   "source": {
+    "protocol_id": "PULSAR-UC201",
+    "protocol_version": "1.0",
+    "section": "8.2 Adverse event data model",
+    "page": 8,
+    "source_text": "SAE criteria for this synthetic protocol include death, life-threatening event, inpatient hospitalization or prolonged hospitalization,",
+    "verify_fragments": [
+     "SAE criteria for this synthetic protocol include death, life-threatening event, inpatient hospitalization or prolonged hospitalization,"
+    ]
+   },
+   "system": false
+  },
+  {
+   "rule_id": "8.2:severity",
+   "title": "Severity is a permitted value (independent of seriousness)",
+   "layer": "LAYER_1_DETERMINISTIC",
+   "kind": "allowed_values",
+   "roles": {
+    "ae.severity": ""
+   },
+   "params": {
+    "allowed": [
+     "Mild",
+     "Moderate",
+     "Severe"
+    ],
+    "requirement": "severity must be Mild, Moderate or Severe.",
+    "pass_note": "\"{value}\" is a permitted severity value. Severity and seriousness are independent (Q10), so this value does not by itself say anything about the SAE field."
+   },
+   "form_title_any": [],
+   "attribute_to": "",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "safety_reporting",
+   "source": {
+    "protocol_id": "PULSAR-UC201",
+    "protocol_version": "1.0",
+    "section": "8.2 Adverse event data model",
+    "page": 8,
+    "source_text": "Severity is Mild, Moderate, or Severe.",
+    "verify_fragments": [
+     "Severity is Mild, Moderate, or Severe."
+    ]
+   },
+   "system": false
+  },
+  {
+   "rule_id": "8.2:causality",
+   "title": "Causality is a permitted value",
+   "layer": "LAYER_1_DETERMINISTIC",
+   "kind": "allowed_values",
+   "roles": {
+    "ae.causality": ""
+   },
+   "params": {
+    "allowed": [
+     "Not related",
+     "Unlikely",
+     "Possible",
+     "Probable",
+     "Definite"
+    ],
+    "requirement": "causality must be Not related, Unlikely, Possible, Probable or Definite."
+   },
+   "form_title_any": [],
+   "attribute_to": "",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "safety_reporting",
+   "source": {
+    "protocol_id": "PULSAR-UC201",
+    "protocol_version": "1.0",
+    "section": "8.2 Adverse event data model",
+    "page": 8,
+    "source_text": "Causality is Not related, Unlikely, Possible, Probable, or Definite.",
+    "verify_fragments": [
+     "Causality is Not related, Unlikely, Possible, Probable, or Definite."
+    ]
+   },
+   "system": false
+  },
+  {
+   "rule_id": "Q09",
+   "title": "Causality must not be blank when an AE is recorded",
+   "layer": "LAYER_1_DETERMINISTIC",
+   "kind": "mandatory_when",
+   "roles": {
+    "ae.causality": "",
+    "ae.term": ""
+   },
+   "params": {
+    "when_role": "ae.term",
+    "requirement": "causality must not be blank when an adverse event is recorded."
+   },
+   "form_title_any": [],
+   "attribute_to": "ae.causality",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "safety_reporting",
+   "source": {
+    "protocol_id": "PULSAR-UC201",
+    "protocol_version": "1.0",
+    "section": "8.3 Safety consistency checks",
+    "page": 8,
+    "source_text": "Q09. Causality must not be blank when an AE is recorded.",
+    "verify_fragments": [
+     "Q09. Causality must not be blank when an AE is recorded."
+    ]
+   },
+   "system": false
+  },
+  {
+   "rule_id": "8.2:24h",
+   "title": "SAE communicated within 24 hours of site awareness",
+   "layer": "LAYER_2_CROSS_FIELD",
+   "kind": "report_timing",
+   "roles": {
+    "report.24h": ""
+   },
+   "params": {
+    "awareness_role": "ae.awareness_dt",
+    "report_role": "ae.report_dt",
+    "hours": 24,
+    "requirement": "SAEs must be communicated to the safety process within 24 hours of site awareness."
+   },
+   "form_title_any": [],
+   "attribute_to": "report.24h",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "safety_reporting",
+   "source": {
+    "protocol_id": "PULSAR-UC201",
+    "protocol_version": "1.0",
+    "section": "8.2 Adverse event data model",
+    "page": 8,
+    "source_text": "SAEs must be communicated to the safety process within 24 hours of site awareness.",
+    "verify_fragments": [
+     "SAEs must be communicated to the safety process within 24 hours of site awareness."
+    ]
+   },
+   "system": false
+  },
+  {
+   "rule_id": "5.4:interruption-vs-discontinuation",
+   "title": "Temporary interruption not used for a permanent discontinuation",
+   "layer": "LAYER_2_CROSS_FIELD",
+   "kind": "narrative",
+   "roles": {
+    "ae.narrative": "",
+    "ae.action": ""
+   },
+   "params": {
+    "narrative_role": "ae.narrative",
+    "concept": "permanent_discontinuation",
+    "flag": {
+     "role": "ae.action",
+     "op": "eq",
+     "value": "Temporarily interrupted"
+    },
+    "requirement": "a permanent discontinuation must not be represented as a temporary interruption.",
+    "describe_template": "\"Action taken with study drug\" is {value}, but the \"{narrative}\" says \"{clause}\"; a permanent discontinuation must not be recorded as a temporary interruption.",
+    "pass_note": "The action taken is consistent with the narrative."
+   },
+   "form_title_any": [],
+   "attribute_to": "ae.action",
+   "outcome_on_violation": "NEEDS_REVIEW",
+   "clinical_impact": "dosing",
+   "source": {
+    "protocol_id": "PULSAR-UC201",
+    "protocol_version": "1.0",
+    "section": "5.4 Treatment interruption",
+    "page": 5,
+    "source_text": "A permanent discontinuation must not be represented as a temporary interruption.",
+    "verify_fragments": [
+     "A permanent discontinuation must not be represented as a temporary interruption."
+    ]
+   },
+   "system": false
+  },
+  {
+   "rule_id": "5.4:discontinuation-vs-interruption",
+   "title": "Permanent discontinuation not described as temporary",
+   "layer": "LAYER_2_CROSS_FIELD",
+   "kind": "narrative",
+   "roles": {
+    "ae.narrative": "",
+    "ae.action": ""
+   },
+   "params": {
+    "narrative_role": "ae.narrative",
+    "concept": "temporary_interruption",
+    "flag": {
+     "role": "ae.action",
+     "op": "eq",
+     "value": "Permanently discontinued"
+    },
+    "requirement": "a permanent discontinuation must not be represented as a temporary interruption.",
+    "describe_template": "\"Action taken with study drug\" is {value}, but the \"{narrative}\" says \"{clause}\".",
+    "pass_note": "The action taken is consistent with the narrative."
+   },
+   "form_title_any": [],
+   "attribute_to": "ae.action",
+   "outcome_on_violation": "NEEDS_REVIEW",
+   "clinical_impact": "dosing",
+   "source": {
+    "protocol_id": "PULSAR-UC201",
+    "protocol_version": "1.0",
+    "section": "5.4 Treatment interruption",
+    "page": 5,
+    "source_text": "A permanent discontinuation must not be represented as a temporary interruption.",
+    "verify_fragments": [
+     "A permanent discontinuation must not be represented as a temporary interruption."
+    ]
+   },
+   "system": false
+  }
+ ]
+}

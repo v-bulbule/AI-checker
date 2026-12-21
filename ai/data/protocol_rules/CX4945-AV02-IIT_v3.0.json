@@ -1,0 +1,1233 @@
+{
+ "pack_id": "CX4945-AV02-IIT@3.0",
+ "protocol_id": "CX4945-AV02-IIT",
+ "protocol_version": "3.0",
+ "description": "PENDING VERIFICATION. Rules transcribed from the test-oracle protocol anchors; page numbers and verbatim text are NOT yet attached, so every rule is UNVERIFIED and can only produce NEEDS_REVIEW. Upload Prot_SAP_000.pdf and run scripts/verify_rule_pack.py --attach RULE --page N --quote '...' to verify rules one by one.",
+ "identify_all_of": [
+  "CX4945-AV02-IIT"
+ ],
+ "roles": {
+  "subject.age": {
+   "labels": [
+    "Age"
+   ]
+  },
+  "consent.dt": {
+   "labels": [
+    "Informed consent date & time"
+   ]
+  },
+  "screening.dt": {
+   "labels": [
+    "Screening visit date & time"
+   ]
+  },
+  "day1.date": {
+   "labels": [
+    "Day 1 / Randomization date",
+    "Day 1 date"
+   ]
+  },
+  "pcr.date": {
+   "labels": [
+    "RT-PCR specimen date"
+   ]
+  },
+  "rr": {
+   "labels": [
+    "Respiratory rate"
+   ]
+  },
+  "hr": {
+   "labels": [
+    "Heart rate"
+   ]
+  },
+  "spo2": {
+   "labels": [
+    "Room-air SpO2",
+    "SpO2 on room air"
+   ]
+  },
+  "vent": {
+   "labels": [
+    "Mechanical ventilation"
+   ]
+  },
+  "hgb": {
+   "labels": [
+    "Hemoglobin",
+    "CBC - Hemoglobin"
+   ]
+  },
+  "plt": {
+   "labels": [
+    "Platelets",
+    "CBC - Platelets"
+   ]
+  },
+  "anc": {
+   "labels": [
+    "ANC",
+    "CBC - ANC"
+   ]
+  },
+  "ast": {
+   "labels": [
+    "AST",
+    "Chemistry - AST"
+   ]
+  },
+  "alt": {
+   "labels": [
+    "ALT",
+    "Chemistry - ALT"
+   ]
+  },
+  "bili": {
+   "labels": [
+    "Total bilirubin",
+    "Chemistry - Total bilirubin"
+   ]
+  },
+  "alb": {
+   "labels": [
+    "Albumin",
+    "Chemistry - Albumin"
+   ]
+  },
+  "preg": {
+   "labels": [
+    "Pregnant or nursing"
+   ]
+  },
+  "otherinv": {
+   "labels": [
+    "Other investigational antiviral / immunomodulator"
+   ]
+  },
+  "diarrhea": {
+   "labels": [
+    "Chronic diarrhea"
+   ]
+  },
+  "cyp": {
+   "labels": [
+    "Strong CYP inhibitor/inducer medication"
+   ]
+  },
+  "elig": {
+   "labels": [
+    "Investigator eligibility decision: eligible"
+   ]
+  },
+  "arm": {
+   "labels": [
+    "Randomized arm"
+   ]
+  },
+  "rand.dt": {
+   "labels": [
+    "Randomization date/time"
+   ]
+  },
+  "vitals.dt": {
+   "labels": [
+    "Baseline vital signs time"
+   ]
+  },
+  "drug": {
+   "labels": [
+    "Study drug administered"
+   ]
+  },
+  "d4.actual": {
+   "labels": [
+    "Actual visit date"
+   ]
+  },
+  "serious": {
+   "labels": [
+    "Serious?"
+   ]
+  },
+  "hosp": {
+   "labels": [
+    "Hospitalization caused/prolonged by AE?"
+   ]
+  },
+  "narrative": {
+   "labels": [
+    "Investigator narrative"
+   ]
+  },
+  "d14.target": {
+   "labels": [
+    "Day 14 target date"
+   ]
+  },
+  "d14.actual": {
+   "labels": [
+    "Actual Day 14 visit date"
+   ]
+  },
+  "d28.target": {
+   "labels": [
+    "Day 28 target date"
+   ]
+  },
+  "d28.actual": {
+   "labels": [
+    "Actual Day 28 visit date"
+   ]
+  },
+  "d45.target": {
+   "labels": [
+    "Day 45 target date"
+   ]
+  },
+  "d45.actual": {
+   "labels": [
+    "Actual Day 45 visit date"
+   ]
+  },
+  "d60.target": {
+   "labels": [
+    "Day 60 target date"
+   ]
+  },
+  "d60.actual": {
+   "labels": [
+    "Actual Day 60 visit date"
+   ]
+  }
+ },
+ "field_overrides": {},
+ "rules": [
+  {
+   "rule_id": "CX-WIN-D4",
+   "title": "Day 4 visit window (+-1 day)",
+   "layer": "LAYER_1_DETERMINISTIC",
+   "kind": "visit_window",
+   "roles": {
+    "day1.date": "",
+    "d4.actual": ""
+   },
+   "params": {
+    "anchor_role": "day1.date",
+    "visit_role": "d4.actual",
+    "nominal_day": 4,
+    "window_minus": 1,
+    "window_plus": 1,
+    "requirement": "Days 4/8/11: +-1 day."
+   },
+   "form_title_any": [
+    "Day 4"
+   ],
+   "attribute_to": "",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "primary_efficacy",
+   "source": {
+    "protocol_id": "CX4945-AV02-IIT",
+    "protocol_version": "3.0",
+    "section": "1.3 Schedule of Activities",
+    "page": null,
+    "source_text": "[Unverified anchor taken from the test oracle, not protocol text] Days 4/8/11: +-1 day.",
+    "verify_fragments": []
+   },
+   "system": false
+  },
+  {
+   "rule_id": "CX-WIN-D14",
+   "title": "Day 14 visit window (+-3 days)",
+   "layer": "LAYER_1_DETERMINISTIC",
+   "kind": "visit_window",
+   "roles": {
+    "day1.date": "",
+    "d14.actual": ""
+   },
+   "params": {
+    "anchor_role": "day1.date",
+    "visit_role": "d14.actual",
+    "nominal_day": 14,
+    "window_minus": 3,
+    "window_plus": 3,
+    "requirement": "Days 14/28/45: +-3 days."
+   },
+   "form_title_any": [
+    "Day 14"
+   ],
+   "attribute_to": "",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "primary_efficacy",
+   "source": {
+    "protocol_id": "CX4945-AV02-IIT",
+    "protocol_version": "3.0",
+    "section": "1.3 Schedule of Activities",
+    "page": null,
+    "source_text": "[Unverified anchor taken from the test oracle, not protocol text] Days 14/28/45: +-3 days.",
+    "verify_fragments": []
+   },
+   "system": false
+  },
+  {
+   "rule_id": "CX-WIN-D28",
+   "title": "Day 28 visit window (+-3 days)",
+   "layer": "LAYER_1_DETERMINISTIC",
+   "kind": "visit_window",
+   "roles": {
+    "day1.date": "",
+    "d28.actual": ""
+   },
+   "params": {
+    "anchor_role": "day1.date",
+    "visit_role": "d28.actual",
+    "nominal_day": 28,
+    "window_minus": 3,
+    "window_plus": 3,
+    "requirement": "Days 14/28/45: +-3 days."
+   },
+   "form_title_any": [
+    "Day 14"
+   ],
+   "attribute_to": "",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "primary_efficacy",
+   "source": {
+    "protocol_id": "CX4945-AV02-IIT",
+    "protocol_version": "3.0",
+    "section": "1.3 Schedule of Activities",
+    "page": null,
+    "source_text": "[Unverified anchor taken from the test oracle, not protocol text] Days 14/28/45: +-3 days.",
+    "verify_fragments": []
+   },
+   "system": false
+  },
+  {
+   "rule_id": "CX-WIN-D45",
+   "title": "Day 45 visit window (+-3 days)",
+   "layer": "LAYER_1_DETERMINISTIC",
+   "kind": "visit_window",
+   "roles": {
+    "day1.date": "",
+    "d45.actual": ""
+   },
+   "params": {
+    "anchor_role": "day1.date",
+    "visit_role": "d45.actual",
+    "nominal_day": 45,
+    "window_minus": 3,
+    "window_plus": 3,
+    "requirement": "Days 14/28/45: +-3 days."
+   },
+   "form_title_any": [
+    "Day 14"
+   ],
+   "attribute_to": "",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "primary_efficacy",
+   "source": {
+    "protocol_id": "CX4945-AV02-IIT",
+    "protocol_version": "3.0",
+    "section": "1.3 Schedule of Activities",
+    "page": null,
+    "source_text": "[Unverified anchor taken from the test oracle, not protocol text] Days 14/28/45: +-3 days.",
+    "verify_fragments": []
+   },
+   "system": false
+  },
+  {
+   "rule_id": "CX-WIN-D60",
+   "title": "Day 60 visit (within 7 days after SV)",
+   "layer": "LAYER_1_DETERMINISTIC",
+   "kind": "visit_window",
+   "roles": {
+    "day1.date": "",
+    "d60.actual": ""
+   },
+   "params": {
+    "anchor_role": "day1.date",
+    "visit_role": "d60.actual",
+    "nominal_day": 60,
+    "window_minus": 0,
+    "window_plus": 7,
+    "requirement": "Day 60: within 7 days after SV (as stated in SOA); original table alignment must be checked.",
+    "ambiguous_window": true
+   },
+   "form_title_any": [
+    "Day 14"
+   ],
+   "attribute_to": "",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "primary_efficacy",
+   "source": {
+    "protocol_id": "CX4945-AV02-IIT",
+    "protocol_version": "3.0",
+    "section": "1.3 Schedule of Activities",
+    "page": null,
+    "source_text": "[Unverified anchor taken from the test oracle, not protocol text] Day 60: within 7 days after SV (as stated in SOA); original table alignment must be checked.",
+    "verify_fragments": []
+   },
+   "system": false
+  },
+  {
+   "rule_id": "CX-WIN-SCREEN",
+   "title": "Screening Day -7 to -1",
+   "layer": "LAYER_1_DETERMINISTIC",
+   "kind": "visit_window",
+   "roles": {
+    "day1.date": "",
+    "screening.dt": ""
+   },
+   "params": {
+    "anchor_role": "day1.date",
+    "visit_role": "screening.dt",
+    "nominal_day": -4,
+    "window_minus": 3,
+    "window_plus": 3,
+    "requirement": "Screening: Day -7 to Day -1."
+   },
+   "form_title_any": [
+    "Screening"
+   ],
+   "attribute_to": "",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "primary_efficacy",
+   "source": {
+    "protocol_id": "CX4945-AV02-IIT",
+    "protocol_version": "3.0",
+    "section": "1.3 Schedule of Activities",
+    "page": null,
+    "source_text": "[Unverified anchor taken from the test oracle, not protocol text] Screening: Day -7 to Day -1.",
+    "verify_fragments": []
+   },
+   "system": false
+  },
+  {
+   "rule_id": "CX-WIN-PCR",
+   "title": "Positive RT-PCR within 7 days before Day 1",
+   "layer": "LAYER_1_DETERMINISTIC",
+   "kind": "visit_window",
+   "roles": {
+    "day1.date": "",
+    "pcr.date": ""
+   },
+   "params": {
+    "anchor_role": "day1.date",
+    "visit_role": "pcr.date",
+    "nominal_day": -4,
+    "window_minus": 3,
+    "window_plus": 3,
+    "requirement": "Positive RT-PCR within 7 days before Day 1."
+   },
+   "form_title_any": [
+    "Screening"
+   ],
+   "attribute_to": "",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "primary_efficacy",
+   "source": {
+    "protocol_id": "CX4945-AV02-IIT",
+    "protocol_version": "3.0",
+    "section": "1.3 Schedule of Activities",
+    "page": null,
+    "source_text": "[Unverified anchor taken from the test oracle, not protocol text] Positive RT-PCR within 7 days before Day 1.",
+    "verify_fragments": []
+   },
+   "system": false
+  },
+  {
+   "rule_id": "CX-TGT-D14",
+   "title": "Day 14 target date",
+   "layer": "LAYER_1_DETERMINISTIC",
+   "kind": "target_date",
+   "roles": {
+    "day1.date": "",
+    "d14.target": ""
+   },
+   "params": {
+    "anchor_role": "day1.date",
+    "target_role": "d14.target",
+    "nominal_day": 14
+   },
+   "form_title_any": [
+    "Day 14"
+   ],
+   "attribute_to": "",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "data_integrity",
+   "source": {
+    "protocol_id": "CX4945-AV02-IIT",
+    "protocol_version": "3.0",
+    "section": "1.3 Schedule of Activities",
+    "page": null,
+    "source_text": "[Unverified anchor taken from the test oracle, not protocol text] Day 14 target = Day 1 + 13 days.",
+    "verify_fragments": []
+   },
+   "system": false
+  },
+  {
+   "rule_id": "CX-TGT-D28",
+   "title": "Day 28 target date",
+   "layer": "LAYER_1_DETERMINISTIC",
+   "kind": "target_date",
+   "roles": {
+    "day1.date": "",
+    "d28.target": ""
+   },
+   "params": {
+    "anchor_role": "day1.date",
+    "target_role": "d28.target",
+    "nominal_day": 28
+   },
+   "form_title_any": [
+    "Day 14"
+   ],
+   "attribute_to": "",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "data_integrity",
+   "source": {
+    "protocol_id": "CX4945-AV02-IIT",
+    "protocol_version": "3.0",
+    "section": "1.3 Schedule of Activities",
+    "page": null,
+    "source_text": "[Unverified anchor taken from the test oracle, not protocol text] Day 28 target = Day 1 + 27 days.",
+    "verify_fragments": []
+   },
+   "system": false
+  },
+  {
+   "rule_id": "CX-TGT-D45",
+   "title": "Day 45 target date",
+   "layer": "LAYER_1_DETERMINISTIC",
+   "kind": "target_date",
+   "roles": {
+    "day1.date": "",
+    "d45.target": ""
+   },
+   "params": {
+    "anchor_role": "day1.date",
+    "target_role": "d45.target",
+    "nominal_day": 45
+   },
+   "form_title_any": [
+    "Day 14"
+   ],
+   "attribute_to": "",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "data_integrity",
+   "source": {
+    "protocol_id": "CX4945-AV02-IIT",
+    "protocol_version": "3.0",
+    "section": "1.3 Schedule of Activities",
+    "page": null,
+    "source_text": "[Unverified anchor taken from the test oracle, not protocol text] Day 45 target = Day 1 + 44 days.",
+    "verify_fragments": []
+   },
+   "system": false
+  },
+  {
+   "rule_id": "CX-TGT-D60",
+   "title": "Day 60 target date",
+   "layer": "LAYER_1_DETERMINISTIC",
+   "kind": "target_date",
+   "roles": {
+    "day1.date": "",
+    "d60.target": ""
+   },
+   "params": {
+    "anchor_role": "day1.date",
+    "target_role": "d60.target",
+    "nominal_day": 60
+   },
+   "form_title_any": [
+    "Day 14"
+   ],
+   "attribute_to": "",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "data_integrity",
+   "source": {
+    "protocol_id": "CX4945-AV02-IIT",
+    "protocol_version": "3.0",
+    "section": "1.3 Schedule of Activities",
+    "page": null,
+    "source_text": "[Unverified anchor taken from the test oracle, not protocol text] Day 60 target = Day 1 + 59 days.",
+    "verify_fragments": []
+   },
+   "system": false
+  },
+  {
+   "rule_id": "CX-SEQ-RAND",
+   "title": "Randomization before Day 1 assessments",
+   "layer": "LAYER_2_CROSS_FIELD",
+   "kind": "date_order",
+   "roles": {
+    "rand.dt": "",
+    "vitals.dt": ""
+   },
+   "params": {
+    "earlier_role": "rand.dt",
+    "later_role": "vitals.dt",
+    "requirement": "randomization is performed on Day 1 prior to any Day 1 study assessments."
+   },
+   "form_title_any": [
+    "Baseline"
+   ],
+   "attribute_to": "",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "primary_efficacy",
+   "source": {
+    "protocol_id": "CX4945-AV02-IIT",
+    "protocol_version": "3.0",
+    "section": "1.3 Schedule of Activities footnote [15]",
+    "page": null,
+    "source_text": "[Unverified anchor taken from the test oracle, not protocol text] Randomization on Day 1 before any Day 1 study assessments.",
+    "verify_fragments": []
+   },
+   "system": false
+  },
+  {
+   "rule_id": "CX-ARM-DRUG",
+   "title": "Arm B must not receive CX-4945",
+   "layer": "LAYER_2_CROSS_FIELD",
+   "kind": "conditional",
+   "roles": {
+    "arm": "",
+    "drug": ""
+   },
+   "params": {
+    "when": [
+     {
+      "role": "arm",
+      "op": "contains",
+      "value": "Arm B"
+     }
+    ],
+    "violate_any": [
+     {
+      "role": "drug",
+      "op": "contains",
+      "value": "CX-4945"
+     }
+    ],
+    "requirement": "CX-4945 is given only to treatment Arm A; Arm B receives SOC/supportive care alone.",
+    "describe_template": "{ants}, but {viol}; CX-4945 is only for Arm A."
+   },
+   "form_title_any": [
+    "Baseline"
+   ],
+   "attribute_to": "drug",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "dosing",
+   "source": {
+    "protocol_id": "CX4945-AV02-IIT",
+    "protocol_version": "3.0",
+    "section": "6 Study treatment",
+    "page": null,
+    "source_text": "[Unverified anchor taken from the test oracle, not protocol text] Arm A receives SOC + CX-4945 1000 mg PO BID Days 1-14; Arm B receives SOC/supportive care alone.",
+    "verify_fragments": []
+   },
+   "system": false
+  },
+  {
+   "rule_id": "CX-SAE-HOSP",
+   "title": "Hospitalization / prolonged hospitalization is an SAE criterion",
+   "layer": "LAYER_2_CROSS_FIELD",
+   "kind": "conditional",
+   "roles": {
+    "hosp": "",
+    "serious": ""
+   },
+   "params": {
+    "when": [
+     {
+      "role": "hosp",
+      "op": "truthy"
+     }
+    ],
+    "violate_any": [
+     {
+      "role": "serious",
+      "op": "falsy"
+     }
+    ],
+    "root_cause": "hosp-vs-sae",
+    "related": [
+     "narrative"
+    ],
+    "requirement": "an AE that requires hospitalization or prolongs existing hospitalization is serious.",
+    "describe_template": "{ants}, but {viol}.",
+    "ask": "Please confirm the seriousness classification."
+   },
+   "form_title_any": [
+    "Adverse Event"
+   ],
+   "attribute_to": "serious",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "safety_reporting",
+   "source": {
+    "protocol_id": "CX4945-AV02-IIT",
+    "protocol_version": "3.0",
+    "section": "8.3 Adverse events",
+    "page": null,
+    "source_text": "[Unverified anchor taken from the test oracle, not protocol text] SAE definition includes an AE that requires hospitalization or prolongs existing hospitalization.",
+    "verify_fragments": []
+   },
+   "system": false
+  },
+  {
+   "rule_id": "CX-SAE-NARR",
+   "title": "Narrative describes (prolonged) hospitalization while Serious = No",
+   "layer": "LAYER_2_CROSS_FIELD",
+   "kind": "narrative",
+   "roles": {
+    "narrative": "",
+    "serious": ""
+   },
+   "params": {
+    "narrative_role": "narrative",
+    "concept": "hospitalization",
+    "flag": {
+     "role": "serious",
+     "op": "falsy"
+    },
+    "root_cause": "hosp-vs-sae",
+    "related": [
+     "hosp"
+    ],
+    "requirement": "an AE that requires hospitalization or prolongs existing hospitalization is serious.",
+    "describe_template": "The \"{narrative}\" describes hospitalization (\"{clause}\") while \"Serious?\" is {value}.",
+    "ask": "Please confirm the seriousness classification."
+   },
+   "form_title_any": [
+    "Adverse Event"
+   ],
+   "attribute_to": "serious",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "safety_reporting",
+   "source": {
+    "protocol_id": "CX4945-AV02-IIT",
+    "protocol_version": "3.0",
+    "section": "8.3 Adverse events",
+    "page": null,
+    "source_text": "[Unverified anchor taken from the test oracle, not protocol text] SAE definition includes an AE that requires hospitalization or prolongs existing hospitalization.",
+    "verify_fragments": []
+   },
+   "system": false
+  },
+  {
+   "rule_id": "CX-CHRON-CONSENT",
+   "title": "Consent before screening procedures",
+   "layer": "LAYER_2_CROSS_FIELD",
+   "kind": "date_order",
+   "roles": {
+    "consent.dt": "",
+    "screening.dt": ""
+   },
+   "params": {
+    "earlier_role": "consent.dt",
+    "later_role": "screening.dt",
+    "requirement": "informed consent must precede any study-specific procedure."
+   },
+   "form_title_any": [
+    "Screening"
+   ],
+   "attribute_to": "",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "consent",
+   "source": {
+    "protocol_id": "CX4945-AV02-IIT",
+    "protocol_version": "3.0",
+    "section": "1.3 Schedule of Activities",
+    "page": null,
+    "source_text": "[Unverified anchor taken from the test oracle, not protocol text] Informed consent before any study-specific procedure.",
+    "verify_fragments": []
+   },
+   "system": false
+  },
+  {
+   "rule_id": "CX-I-AGE",
+   "title": "Adult >= 18",
+   "layer": "LAYER_1_DETERMINISTIC",
+   "kind": "numeric_limit",
+   "roles": {
+    "subject.age": ""
+   },
+   "params": {
+    "min": 18,
+    "requirement": "participants must be adults (18 years or older)."
+   },
+   "form_title_any": [
+    "Screening"
+   ],
+   "attribute_to": "",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "eligibility",
+   "source": {
+    "protocol_id": "CX4945-AV02-IIT",
+    "protocol_version": "3.0",
+    "section": "5.1 Inclusion",
+    "page": null,
+    "source_text": "[Unverified anchor taken from the test oracle, not protocol text] Adult >=18.",
+    "verify_fragments": []
+   },
+   "system": false
+  },
+  {
+   "rule_id": "CX-I-HGB",
+   "title": "Hemoglobin >= 9.0 g/dL",
+   "layer": "LAYER_1_DETERMINISTIC",
+   "kind": "numeric_limit",
+   "roles": {
+    "hgb": ""
+   },
+   "params": {
+    "min": 9.0,
+    "requirement": "hemoglobin must be at least 9.0 g/dL."
+   },
+   "form_title_any": [
+    "Screening"
+   ],
+   "attribute_to": "",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "eligibility",
+   "source": {
+    "protocol_id": "CX4945-AV02-IIT",
+    "protocol_version": "3.0",
+    "section": "5.1 Inclusion",
+    "page": null,
+    "source_text": "[Unverified anchor taken from the test oracle, not protocol text] Hb >=9.0.",
+    "verify_fragments": []
+   },
+   "system": false
+  },
+  {
+   "rule_id": "CX-I-PLT",
+   "title": "Platelets >= 100,000/mm3",
+   "layer": "LAYER_1_DETERMINISTIC",
+   "kind": "numeric_limit",
+   "roles": {
+    "plt": ""
+   },
+   "params": {
+    "min": 100000,
+    "requirement": "platelets must be at least 100,000 per mm3."
+   },
+   "form_title_any": [
+    "Screening"
+   ],
+   "attribute_to": "",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "eligibility",
+   "source": {
+    "protocol_id": "CX4945-AV02-IIT",
+    "protocol_version": "3.0",
+    "section": "5.1 Inclusion",
+    "page": null,
+    "source_text": "[Unverified anchor taken from the test oracle, not protocol text] platelets >=100,000.",
+    "verify_fragments": []
+   },
+   "system": false
+  },
+  {
+   "rule_id": "CX-I-ANC",
+   "title": "ANC >= 1,500 cells/mm3",
+   "layer": "LAYER_1_DETERMINISTIC",
+   "kind": "numeric_limit",
+   "roles": {
+    "anc": ""
+   },
+   "params": {
+    "min": 1500,
+    "requirement": "ANC must be at least 1,500 cells per mm3."
+   },
+   "form_title_any": [
+    "Screening"
+   ],
+   "attribute_to": "",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "eligibility",
+   "source": {
+    "protocol_id": "CX4945-AV02-IIT",
+    "protocol_version": "3.0",
+    "section": "5.1 Inclusion",
+    "page": null,
+    "source_text": "[Unverified anchor taken from the test oracle, not protocol text] ANC >=1,500.",
+    "verify_fragments": []
+   },
+   "system": false
+  },
+  {
+   "rule_id": "CX-I-AST",
+   "title": "AST <= 2.5 x ULN",
+   "layer": "LAYER_1_DETERMINISTIC",
+   "kind": "numeric_limit",
+   "roles": {
+    "ast": ""
+   },
+   "params": {
+    "max": 2.5,
+    "unit_basis": "xULN",
+    "requirement": "AST must be at most 2.5 x ULN."
+   },
+   "form_title_any": [
+    "Screening"
+   ],
+   "attribute_to": "",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "eligibility",
+   "source": {
+    "protocol_id": "CX4945-AV02-IIT",
+    "protocol_version": "3.0",
+    "section": "5.1 Inclusion",
+    "page": null,
+    "source_text": "[Unverified anchor taken from the test oracle, not protocol text] AST/ALT <=2.5xULN.",
+    "verify_fragments": []
+   },
+   "system": false
+  },
+  {
+   "rule_id": "CX-I-ALT",
+   "title": "ALT <= 2.5 x ULN",
+   "layer": "LAYER_1_DETERMINISTIC",
+   "kind": "numeric_limit",
+   "roles": {
+    "alt": ""
+   },
+   "params": {
+    "max": 2.5,
+    "unit_basis": "xULN",
+    "requirement": "ALT must be at most 2.5 x ULN."
+   },
+   "form_title_any": [
+    "Screening"
+   ],
+   "attribute_to": "",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "eligibility",
+   "source": {
+    "protocol_id": "CX4945-AV02-IIT",
+    "protocol_version": "3.0",
+    "section": "5.1 Inclusion",
+    "page": null,
+    "source_text": "[Unverified anchor taken from the test oracle, not protocol text] AST/ALT <=2.5xULN.",
+    "verify_fragments": []
+   },
+   "system": false
+  },
+  {
+   "rule_id": "CX-I-BILI",
+   "title": "Total bilirubin <= 1.5 x ULN",
+   "layer": "LAYER_1_DETERMINISTIC",
+   "kind": "numeric_limit",
+   "roles": {
+    "bili": ""
+   },
+   "params": {
+    "max": 1.5,
+    "unit_basis": "xULN",
+    "requirement": "bilirubin must be at most 1.5 x ULN."
+   },
+   "form_title_any": [
+    "Screening"
+   ],
+   "attribute_to": "",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "eligibility",
+   "source": {
+    "protocol_id": "CX4945-AV02-IIT",
+    "protocol_version": "3.0",
+    "section": "5.1 Inclusion",
+    "page": null,
+    "source_text": "[Unverified anchor taken from the test oracle, not protocol text] bilirubin <=1.5xULN.",
+    "verify_fragments": []
+   },
+   "system": false
+  },
+  {
+   "rule_id": "CX-I-ALB",
+   "title": "Albumin >= 2.5 g/dL",
+   "layer": "LAYER_1_DETERMINISTIC",
+   "kind": "numeric_limit",
+   "roles": {
+    "alb": ""
+   },
+   "params": {
+    "min": 2.5,
+    "requirement": "albumin must be at least 2.5 g/dL."
+   },
+   "form_title_any": [
+    "Screening"
+   ],
+   "attribute_to": "",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "eligibility",
+   "source": {
+    "protocol_id": "CX4945-AV02-IIT",
+    "protocol_version": "3.0",
+    "section": "5.1 Inclusion",
+    "page": null,
+    "source_text": "[Unverified anchor taken from the test oracle, not protocol text] albumin >=2.5.",
+    "verify_fragments": []
+   },
+   "system": false
+  },
+  {
+   "rule_id": "CX-I-SEVERE",
+   "title": "At least one qualifying sign of severe disease",
+   "layer": "LAYER_1_DETERMINISTIC",
+   "kind": "any_of",
+   "roles": {
+    "rr": "",
+    "hr": "",
+    "spo2": ""
+   },
+   "params": {
+    "any_of": [
+     {
+      "role": "rr",
+      "op": "ge",
+      "value": 30
+     },
+     {
+      "role": "hr",
+      "op": "ge",
+      "value": 125
+     },
+     {
+      "role": "spo2",
+      "op": "lt",
+      "value": 93
+     }
+    ],
+    "fail_text": "None of RR >=30, HR >=125 or room-air SpO2 <93% is met.",
+    "pass_note": "At least one qualifying sign is present; one sign is sufficient."
+   },
+   "form_title_any": [
+    "Screening"
+   ],
+   "attribute_to": "spo2",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "eligibility",
+   "source": {
+    "protocol_id": "CX4945-AV02-IIT",
+    "protocol_version": "3.0",
+    "section": "5.1 Inclusion",
+    "page": null,
+    "source_text": "[Unverified anchor taken from the test oracle, not protocol text] severe illness with symptoms and at least one sign (RR >=30, HR >=125, SaO2 <93% room air or >=2 L oxygen to normalize).",
+    "verify_fragments": []
+   },
+   "system": false
+  },
+  {
+   "rule_id": "CX-X-VENT",
+   "title": "Exclusion: mechanical ventilation",
+   "layer": "LAYER_2_CROSS_FIELD",
+   "kind": "conditional",
+   "roles": {
+    "vent": "",
+    "elig": ""
+   },
+   "params": {
+    "when": [
+     {
+      "role": "vent",
+      "op": "truthy"
+     }
+    ],
+    "violate_any": [
+     {
+      "role": "elig",
+      "op": "truthy"
+     }
+    ],
+    "root_cause": "CX-X-VENT",
+    "requirement": "mechanical ventilation is an exclusion criterion.",
+    "describe_template": "{ants}, but {viol}; an applicable exclusion criterion means the participant is not eligible."
+   },
+   "form_title_any": [
+    "Screening"
+   ],
+   "attribute_to": "elig",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "eligibility",
+   "source": {
+    "protocol_id": "CX4945-AV02-IIT",
+    "protocol_version": "3.0",
+    "section": "5.1 Exclusion",
+    "page": null,
+    "source_text": "[Unverified anchor taken from the test oracle, not protocol text] Exclusion: mechanical ventilation.",
+    "verify_fragments": []
+   },
+   "system": false
+  },
+  {
+   "rule_id": "CX-X-OTHERINV",
+   "title": "Exclusion: other investigational antivirals/immunomodulators",
+   "layer": "LAYER_2_CROSS_FIELD",
+   "kind": "conditional",
+   "roles": {
+    "otherinv": "",
+    "elig": ""
+   },
+   "params": {
+    "when": [
+     {
+      "role": "otherinv",
+      "op": "truthy"
+     }
+    ],
+    "violate_any": [
+     {
+      "role": "elig",
+      "op": "truthy"
+     }
+    ],
+    "root_cause": "CX-X-OTHERINV",
+    "requirement": "other investigational antivirals/immunomodulators is an exclusion criterion.",
+    "describe_template": "{ants}, but {viol}; an applicable exclusion criterion means the participant is not eligible."
+   },
+   "form_title_any": [
+    "Screening"
+   ],
+   "attribute_to": "elig",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "eligibility",
+   "source": {
+    "protocol_id": "CX4945-AV02-IIT",
+    "protocol_version": "3.0",
+    "section": "5.1 Exclusion",
+    "page": null,
+    "source_text": "[Unverified anchor taken from the test oracle, not protocol text] Exclusion: other investigational antivirals/immunomodulators.",
+    "verify_fragments": []
+   },
+   "system": false
+  },
+  {
+   "rule_id": "CX-X-DIARRHEA",
+   "title": "Exclusion: chronic diarrhea",
+   "layer": "LAYER_2_CROSS_FIELD",
+   "kind": "conditional",
+   "roles": {
+    "diarrhea": "",
+    "elig": ""
+   },
+   "params": {
+    "when": [
+     {
+      "role": "diarrhea",
+      "op": "truthy"
+     }
+    ],
+    "violate_any": [
+     {
+      "role": "elig",
+      "op": "truthy"
+     }
+    ],
+    "root_cause": "CX-X-DIARRHEA",
+    "requirement": "chronic diarrhea is an exclusion criterion.",
+    "describe_template": "{ants}, but {viol}; an applicable exclusion criterion means the participant is not eligible."
+   },
+   "form_title_any": [
+    "Screening"
+   ],
+   "attribute_to": "elig",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "eligibility",
+   "source": {
+    "protocol_id": "CX4945-AV02-IIT",
+    "protocol_version": "3.0",
+    "section": "5.1 Exclusion",
+    "page": null,
+    "source_text": "[Unverified anchor taken from the test oracle, not protocol text] Exclusion: chronic diarrhea.",
+    "verify_fragments": []
+   },
+   "system": false
+  },
+  {
+   "rule_id": "CX-X-CYP",
+   "title": "Exclusion: strong CYP inhibitors/inducers",
+   "layer": "LAYER_2_CROSS_FIELD",
+   "kind": "conditional",
+   "roles": {
+    "cyp": "",
+    "elig": ""
+   },
+   "params": {
+    "when": [
+     {
+      "role": "cyp",
+      "op": "truthy"
+     }
+    ],
+    "violate_any": [
+     {
+      "role": "elig",
+      "op": "truthy"
+     }
+    ],
+    "root_cause": "CX-X-CYP",
+    "requirement": "strong CYP inhibitors/inducers is an exclusion criterion.",
+    "describe_template": "{ants}, but {viol}; an applicable exclusion criterion means the participant is not eligible."
+   },
+   "form_title_any": [
+    "Screening"
+   ],
+   "attribute_to": "elig",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "eligibility",
+   "source": {
+    "protocol_id": "CX4945-AV02-IIT",
+    "protocol_version": "3.0",
+    "section": "5.1 Exclusion",
+    "page": null,
+    "source_text": "[Unverified anchor taken from the test oracle, not protocol text] Exclusion: strong CYP inhibitors/inducers.",
+    "verify_fragments": []
+   },
+   "system": false
+  },
+  {
+   "rule_id": "CX-X-PREG",
+   "title": "Exclusion: pregnancy/nursing",
+   "layer": "LAYER_2_CROSS_FIELD",
+   "kind": "conditional",
+   "roles": {
+    "preg": "",
+    "elig": ""
+   },
+   "params": {
+    "when": [
+     {
+      "role": "preg",
+      "op": "truthy"
+     }
+    ],
+    "violate_any": [
+     {
+      "role": "elig",
+      "op": "truthy"
+     }
+    ],
+    "root_cause": "CX-X-PREG",
+    "requirement": "pregnancy/nursing is an exclusion criterion.",
+    "describe_template": "{ants}, but {viol}; an applicable exclusion criterion means the participant is not eligible."
+   },
+   "form_title_any": [
+    "Screening"
+   ],
+   "attribute_to": "elig",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "eligibility",
+   "source": {
+    "protocol_id": "CX4945-AV02-IIT",
+    "protocol_version": "3.0",
+    "section": "5.1 Exclusion",
+    "page": null,
+    "source_text": "[Unverified anchor taken from the test oracle, not protocol text] Exclusion: pregnancy/nursing.",
+    "verify_fragments": []
+   },
+   "system": false
+  }
+ ]
+}

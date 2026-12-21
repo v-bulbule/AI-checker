@@ -1,0 +1,92 @@
+# MedGemma 1.5 + Nomic embeddings on llama.cpp, on the NVIDIA GPU by default.
+# Start: ./start.sh (Windows: .\\start.ps1).   Verify the GPU is really used: ./scripts/verify_gpu.sh (Windows: .\\scripts\\verify_gpu.ps1)
+# No GPU (development only): docker compose -f docker-compose.yml -f docker-compose.cpu.yml up -d --build
+#
+# Capacity knobs (set in .env):  LLM_PARALLEL = requests the model works on at the same time (slots)
+#                                LLM_CTX_PER_SLOT = context of ONE request;  the server context is LLM_PARALLEL x LLM_CTX_PER_SLOT
+#   8 GB GPU : LLM_PARALLEL=1  LLM_CTX_PER_SLOT=16384          24 GB GPU (g5.xlarge): LLM_PARALLEL=4  LLM_CTX_PER_SLOT=16384
+x-llama: &llama
+  image: ${LLAMA_IMAGE:-ghcr.io/ggml-org/llama.cpp:server-cuda}
+  restart: unless-stopped
+  volumes: ["models:/models:ro"]
+  environment:
+    NVIDIA_VISIBLE_DEVICES: all
+    NVIDIA_DRIVER_CAPABILITIES: compute,utility
+  deploy:
+    resources:
+      reservations:
+        devices: [{driver: nvidia, count: all, capabilities: [gpu]}]
+  depends_on:
+    models: {condition: service_completed_successfully}
+  healthcheck:
+    test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/health"]
+    interval: 30s
+    timeout: 5s
+    retries: 20
+    start_period: 60s
+
+services:
+  models:            # downloads the model files once, then exits
+    image: curlimages/curl:8.11.1
+    user: root
+    volumes: ["models:/models"]
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        get() { [ -s "/models/$$1" ] && return 0; echo "downloading $$1"; curl -fL --retry 5 -C - -o "/models/$$1.part" "$$2"; mv "/models/$$1.part" "/models/$$1"; }
+        M=https://huggingface.co/mradermacher/medgemma-1.5-4b-it-GGUF/resolve/main
+        get medgemma.gguf "$$M/medgemma-1.5-4b-it.${MODEL_QUANT:-Q4_K_M}.gguf"
+        get mmproj.gguf "$$M/medgemma-1.5-4b-it.mmproj-f16.gguf"
+        get embed.gguf https://huggingface.co/nomic-ai/nomic-embed-text-v1.5-GGUF/resolve/main/nomic-embed-text-v1.5.Q8_0.gguf
+
+  llm:
+    <<: *llama
+    command: >
+      -m /models/medgemma.gguf --mmproj /models/mmproj.gguf --alias medgemma1.5
+      -ngl ${LLM_GPU_LAYERS:-99} -c ${LLM_CTX_TOTAL:-16384} -np ${LLM_PARALLEL:-1} -n 4096 --jinja --host 0.0.0.0 --port 8080
+
+  embed:             # the Nomic text-embedding model, run ONLY by llama.cpp (MedGemma cannot make search embeddings)
+    <<: *llama
+    command: >
+      -m /models/embed.gguf --alias nomic-embed-text --embedding --pooling mean
+      -ngl ${LLM_GPU_LAYERS:-99} -c 8192 -b 8192 -ub 8192 --host 0.0.0.0 --port 8080
+
+  ai-service:
+    build:
+      context: .
+      args: {INSTALL_OCR: "true"}
+    image: ${AI_IMAGE:-proctth-ai-service:latest}
+    env_file: .env
+    environment:
+      DATA_DIR: /data
+      LLM_PROVIDER: llamacpp
+      LLM_MODEL: medgemma1.5
+      LLM_BASE_URL: http://llm:8080/v1
+      LLAMACPP_BASE_URL: http://llm:8080/v1
+      LLM_CONTEXT_WINDOW: ${LLM_CTX_PER_SLOT:-16384}
+      EMBEDDING_PROVIDER: llamacpp
+      EMBEDDING_MODEL: nomic-embed-text
+      EMBEDDING_BASE_URL: http://embed:8080/v1
+      LLAMACPP_EMBEDDING_BASE_URL: http://embed:8080/v1
+      OCR_VISION_PROVIDER: ""
+      OCR_VISION_BASE_URL: ""
+      OCR_VISION_MODEL: medgemma1.5
+      OCR_VISION_MODE: always
+      OCR_PRELOAD: "false"                     # MedGemma (GPU) reads the pages; PaddleOCR only loads if it is needed as a fallback
+      LLM_MAX_CONCURRENCY: ${LLM_PARALLEL:-1}
+      CHECK_BATCH_CONCURRENCY: ${LLM_PARALLEL:-1}
+      LLM_QUEUE_TIMEOUT_SECONDS: ${LLM_QUEUE_TIMEOUT_SECONDS:-300}      # a request may wait this long for a free model slot (10 users, 4 slots)
+      LLM_QUEUE_MAX_WAITING: ${LLM_QUEUE_MAX_WAITING:-60}
+      LLM_TIMEOUT_SECONDS: "600"
+      REQUEST_TIMEOUT_SECONDS: "900"
+      OCR_VISION_TIMEOUT_SECONDS: "900"
+    depends_on:
+      llm: {condition: service_healthy}
+      embed: {condition: service_healthy}
+    ports: ["127.0.0.1:${AI_PORT:-8080}:8080"]
+    volumes: ["ai-data:/data"]
+    restart: unless-stopped
+
+volumes:
+  models:
+  ai-data:

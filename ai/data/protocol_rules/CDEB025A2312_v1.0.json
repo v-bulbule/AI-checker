@@ -1,0 +1,92 @@
+{
+ "pack_id": "CDEB025A2312@1.0",
+ "protocol_id": "CDEB025A2312",
+ "protocol_version": "1.0",
+ "description": "Structured rules for CDEB025A2312 (Alisporivir 3-year follow-up). Verbatim quotes with page; verified at run time against the PDF.",
+ "identify_all_of": [
+  "CDEB025A2312"
+ ],
+ "roles": {
+  "assay.name": {
+   "labels": [
+    "Assay Name"
+   ]
+  },
+  "assay.version": {
+   "labels": [
+    "Assay Version"
+   ]
+  }
+ },
+ "field_overrides": {},
+ "rules": [
+  {
+   "rule_id": "HCV-ASSAY-NAME",
+   "title": "HCV RNA assay must be COBAS TaqMan HCV Test v2.0",
+   "layer": "LAYER_1_DETERMINISTIC",
+   "kind": "allowed_values",
+   "roles": {
+    "assay.name": ""
+   },
+   "params": {
+    "allowed": [
+     "COBAS TaqMan HCV Test v2.0"
+    ],
+    "requirement": "HCV viral load must be measured with the COBAS TaqMan HCV Test, v2.0.",
+    "pass_note": "{value} matches the protocol-specified assay."
+   },
+   "form_title_any": [
+    "HCV"
+   ],
+   "attribute_to": "",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "data_integrity",
+   "source": {
+    "protocol_id": "CDEB025A2312",
+    "protocol_version": "",
+    "section": "6.3.1 HCV RNA Viral Load",
+    "page": 16,
+    "source_text": "The COBAS® TaqMan® HCV Test, v2.0 (Roche Diagnostics) will be used for assessment of",
+    "verify_fragments": [
+     "The COBAS® TaqMan® HCV Test, v2.0 (Roche Diagnostics) will be used for assessment of"
+    ]
+   },
+   "system": false
+  },
+  {
+   "rule_id": "HCV-ASSAY-VERSION",
+   "title": "HCV assay version must be 2.0",
+   "layer": "LAYER_1_DETERMINISTIC",
+   "kind": "allowed_values",
+   "roles": {
+    "assay.version": ""
+   },
+   "params": {
+    "allowed": [
+     "2.0",
+     "v2.0",
+     "version 2.0"
+    ],
+    "requirement": "The assay version specified by the protocol is v2.0.",
+    "pass_note": "{value} matches the protocol-specified assay."
+   },
+   "form_title_any": [
+    "HCV"
+   ],
+   "attribute_to": "",
+   "outcome_on_violation": "FAIL",
+   "clinical_impact": "data_integrity",
+   "source": {
+    "protocol_id": "CDEB025A2312",
+    "protocol_version": "",
+    "section": "6.3.1 HCV RNA Viral Load",
+    "page": 16,
+    "source_text": "The COBAS® TaqMan® HCV Test, v2.0 (Roche Diagnostics) will be used for assessment of",
+    "verify_fragments": [
+     "The COBAS® TaqMan® HCV Test, v2.0 (Roche Diagnostics) will be used for assessment of"
+    ]
+   },
+   "system": false
+  }
+ ]
+}

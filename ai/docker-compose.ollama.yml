@@ -1,0 +1,21 @@
+services:
+  ai-service:
+    build:
+      context: .
+      args:
+        INSTALL_OCR: "true"        # set to "false" for a small image without OCR
+    image: proctth-ai-service:latest
+    env_file: .env
+    environment:
+      DATA_DIR: /data
+      LLM_BASE_URL: ${LLM_BASE_URL:-http://host.docker.internal:11434}
+      OCR_VISION_BASE_URL: ${OCR_VISION_BASE_URL:-http://host.docker.internal:11434}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "8080:8080"
+    volumes:
+      - ai-data:/data
+    restart: unless-stopped
+volumes:
+  ai-data:

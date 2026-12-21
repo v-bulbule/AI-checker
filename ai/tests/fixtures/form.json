@@ -1,0 +1,323 @@
+{
+  "id": "N8L9FVHpqH6DLqtW37KGN",
+  "title": "demo-form",
+  "description": null,
+  "sections": [
+    {
+      "id": "iHi12uHgx2sXMAKJJQOyj",
+      "title": "Section 1",
+      "description": null,
+      "questions": [
+        {
+          "id": "12004713-30e6-4564-806d-5516973ed9ef",
+          "type": "date",
+          "title": "Visit date",
+          "description": null,
+          "required": true,
+          "options": null,
+          "validation": null,
+          "ai_checker": {
+            "enabled": false,
+            "prompt": "",
+            "check_type": "compliance",
+            "strictness": "medium",
+            "confidence_threshold": 0.7,
+            "knowledge_base_ids": []
+          }
+        },
+        {
+          "id": "ef374a50-abb2-46f4-b431-873385c79630",
+          "type": "dropdown",
+          "title": "Stool frequency subscore",
+          "description": null,
+          "required": true,
+          "options": [
+            {
+              "id": "86cbc595-c01e-4905-8b33-19175cd4d31a",
+              "label": "0 -Normal "
+            },
+            {
+              "id": "42259207-e2a0-477d-908a-418c11f300bb",
+              "label": " 1 "
+            },
+            {
+              "id": "55fdf0df-c56c-4ecf-a931-6b7bf5906c2f",
+              "label": "2 – "
+            },
+            {
+              "id": "ac00f8ce-549f-463a-879f-18d4f508fb23",
+              "label": ">=3"
+            }
+          ],
+          "validation": null,
+          "ai_checker": {
+            "enabled": true,
+            "prompt": "",
+            "check_type": "compliance",
+            "strictness": "medium",
+            "confidence_threshold": 0.7,
+            "knowledge_base_ids": [
+              "AghSFNIS3OLDh7np3_6px",
+              "3uVvlfi5kZH93_3HFcXKV"
+            ]
+          }
+        },
+        {
+          "id": "ac099dcd-8f86-4261-8e25-0c3e1927d8a2",
+          "type": "dropdown",
+          "title": "Rectal bleeding subscore",
+          "description": null,
+          "required": true,
+          "options": [
+            {
+              "id": "24f92aa3-f370-4a33-83b5-6eabbf27f6e8",
+              "label": "No blood seen"
+            },
+            {
+              "id": "422fcb9b-f955-4ac3-87d7-9a9b5b17879f",
+              "label": " Streaks of blood with stool"
+            },
+            {
+              "id": "8c72a2a0-9db9-4ad9-b3eb-6cb553dbe3c0",
+              "label": "Obvious blood with stool"
+            },
+            {
+              "id": "ffe9a73d-e9b4-4a09-b594-6a93e33bb968",
+              "label": " Blood alone passes"
+            }
+          ],
+          "validation": null,
+          "ai_checker": {
+            "enabled": true,
+            "prompt": "",
+            "check_type": "compliance",
+            "strictness": "medium",
+            "confidence_threshold": 0.7,
+            "knowledge_base_ids": [
+              "AghSFNIS3OLDh7np3_6px",
+              "3uVvlfi5kZH93_3HFcXKV"
+            ]
+          }
+        },
+        {
+          "id": "d8209e1f-2e49-4687-bef6-27c90f61b9c8",
+          "type": "dropdown",
+          "title": "Physician's Global Assessment (PGA)",
+          "description": null,
+          "required": true,
+          "options": [
+            {
+              "id": "149637da-5ec5-4462-b1ee-9335184f56c3",
+              "label": "Normal"
+            },
+            {
+              "id": "284fa0ee-f76f-4ca3-94f5-e325870d08e9",
+              "label": "Mild "
+            },
+            {
+              "id": "22d77fe2-e7ba-494a-b018-2a4ca0ccf513",
+              "label": " Moderate "
+            },
+            {
+              "id": "147ecb83-1aab-48ce-b6af-925e0333e182",
+              "label": "Severe "
+            }
+          ],
+          "validation": null,
+          "ai_checker": {
+            "enabled": true,
+            "prompt": "",
+            "check_type": "compliance",
+            "strictness": "medium",
+            "confidence_threshold": 0.7,
+            "knowledge_base_ids": [
+              "AghSFNIS3OLDh7np3_6px",
+              "3uVvlfi5kZH93_3HFcXKV"
+            ]
+          }
+        },
+        {
+          "id": "83b56ed3-2525-4dba-8f3f-d9eb1e5432b4",
+          "type": "number",
+          "title": "9-point Partial Mayo Score (auto-sum of #2–4)",
+          "description": null,
+          "required": true,
+          "options": null,
+          "validation": null,
+          "ai_checker": {
+            "enabled": true,
+            "prompt": "",
+            "check_type": "compliance",
+            "strictness": "medium",
+            "confidence_threshold": 0.7,
+            "knowledge_base_ids": [
+              "AghSFNIS3OLDh7np3_6px",
+              "3uVvlfi5kZH93_3HFcXKV"
+            ]
+          }
+        },
+        {
+          "id": "cec05627-f19e-4c89-822c-ea17202ad506",
+          "type": "number",
+          "title": "Body weight (kg)",
+          "description": null,
+          "required": true,
+          "options": null,
+          "validation": null,
+          "ai_checker": {
+            "enabled": false,
+            "prompt": "",
+            "check_type": "compliance",
+            "strictness": "medium",
+            "confidence_threshold": 0.7,
+            "knowledge_base_ids": []
+          }
+        },
+        {
+          "id": "890d0f14-cbb1-4668-895e-6b137167cd95",
+          "type": "number",
+          "title": "Systolic BP (mmHg)",
+          "description": null,
+          "required": true,
+          "options": null,
+          "validation": null,
+          "ai_checker": {
+            "enabled": false,
+            "prompt": "",
+            "check_type": "compliance",
+            "strictness": "medium",
+            "confidence_threshold": 0.7,
+            "knowledge_base_ids": []
+          }
+        },
+        {
+          "id": "c3aed803-9dd9-4ed2-9006-c933091f35ea",
+          "type": "number",
+          "title": "Diastolic BP (mmHg)",
+          "description": null,
+          "required": true,
+          "options": null,
+          "validation": null,
+          "ai_checker": {
+            "enabled": false,
+            "prompt": "",
+            "check_type": "compliance",
+            "strictness": "medium",
+            "confidence_threshold": 0.7,
+            "knowledge_base_ids": []
+          }
+        },
+        {
+          "id": "b65b118a-0eab-4df5-af0a-0d4130dc2690",
+          "type": "number",
+          "title": "Pulse (bpm)",
+          "description": null,
+          "required": true,
+          "options": null,
+          "validation": null,
+          "ai_checker": {
+            "enabled": false,
+            "prompt": "",
+            "check_type": "compliance",
+            "strictness": "medium",
+            "confidence_threshold": 0.7,
+            "knowledge_base_ids": []
+          }
+        },
+        {
+          "id": "98992f1a-2a3a-4228-a8b5-2496e348a4ba",
+          "type": "number",
+          "title": "Body temperature (°C)",
+          "description": null,
+          "required": true,
+          "options": null,
+          "validation": null,
+          "ai_checker": {
+            "enabled": false,
+            "prompt": "",
+            "check_type": "compliance",
+            "strictness": "medium",
+            "confidence_threshold": 0.7,
+            "knowledge_base_ids": []
+          }
+        },
+        {
+          "id": "ebe30139-9fe4-45a1-b7c9-19872869dab1",
+          "type": "long_text",
+          "title": "Concomitant medications since last visit",
+          "description": null,
+          "required": true,
+          "options": null,
+          "validation": null,
+          "ai_checker": {
+            "enabled": false,
+            "prompt": "",
+            "check_type": "compliance",
+            "strictness": "medium",
+            "confidence_threshold": 0.7,
+            "knowledge_base_ids": []
+          }
+        },
+        {
+          "id": "7820cd14-e97c-40ac-b251-4ef30df3fff4",
+          "type": "short_text",
+          "title": "Adverse events since last visit",
+          "description": null,
+          "required": true,
+          "options": null,
+          "validation": null,
+          "ai_checker": {
+            "enabled": true,
+            "prompt": "",
+            "check_type": "compliance",
+            "strictness": "medium",
+            "confidence_threshold": 0.7,
+            "knowledge_base_ids": [
+              "AghSFNIS3OLDh7np3_6px",
+              "3uVvlfi5kZH93_3HFcXKV"
+            ]
+          }
+        },
+        {
+          "id": "16f095f7-33cb-409d-990c-24d5bde83436",
+          "type": "yes_no",
+          "title": "Patient diary returned?",
+          "description": null,
+          "required": true,
+          "options": null,
+          "validation": null,
+          "ai_checker": {
+            "enabled": false,
+            "prompt": "",
+            "check_type": "compliance",
+            "strictness": "medium",
+            "confidence_threshold": 0.7,
+            "knowledge_base_ids": []
+          }
+        }
+      ]
+    }
+  ],
+  "status": "published",
+  "created_by": "1o-kyKUlXuQOAPtAQgQ-g",
+  "created_at": "2026-09-23T09:48:01.674431+00:00",
+  "updated_at": "2026-09-28T05:04:45.230897+00:00",
+  "require_source_document": true,
+  "created_by_name": null,
+  "consistency_rules": [
+    {
+      "id": "5884a50ddaed",
+      "kind": "date_not_after_submission",
+      "fields": [
+        "12004713-30e6-4564-806d-5516973ed9ef"
+      ],
+      "params": {},
+      "severity": "HIGH",
+      "message": null,
+      "attribute_to": null,
+      "status": "active",
+      "origin": "manual",
+      "evidence": null
+    }
+  ]
+}

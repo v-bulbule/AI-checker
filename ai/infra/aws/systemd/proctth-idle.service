@@ -1,0 +1,6 @@
+[Unit]
+Description=Power off the GPU instance after 10 minutes without AI work
+[Service]
+Type=oneshot
+Environment=IDLE_LIMIT_SECONDS=600
+ExecStart=/opt/proctth/infra/aws/scripts/idle_shutdown.sh

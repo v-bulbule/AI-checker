@@ -1,0 +1,14 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {"Sid": "PushImage", "Effect": "Allow", "Action": ["ecr:GetAuthorizationToken"], "Resource": "*"},
+    {"Sid": "PushRepo", "Effect": "Allow", "Action": ["ecr:BatchCheckLayerAvailability", "ecr:InitiateLayerUpload", "ecr:UploadLayerPart", "ecr:CompleteLayerUpload", "ecr:PutImage", "ecr:BatchGetImage"],
+     "Resource": "arn:aws:ecr:REGION:ACCOUNT_ID:repository/proctth-ai-service"},
+    {"Sid": "ReleaseBundle", "Effect": "Allow", "Action": ["s3:PutObject"], "Resource": "arn:aws:s3:::BUCKET/releases/*"},
+    {"Sid": "DeployParams", "Effect": "Allow", "Action": ["ssm:PutParameter", "ssm:GetParameter"], "Resource": "arn:aws:ssm:REGION:ACCOUNT_ID:parameter/proctth/ai/*"},
+    {"Sid": "RunDeployOnTheInstance", "Effect": "Allow", "Action": ["ssm:SendCommand"],
+     "Resource": ["arn:aws:ssm:REGION::document/AWS-RunShellScript", "arn:aws:ec2:REGION:ACCOUNT_ID:instance/INSTANCE_ID"]},
+    {"Sid": "ReadCommandResult", "Effect": "Allow", "Action": ["ssm:GetCommandInvocation", "ssm:DescribeInstanceInformation"], "Resource": "*"},
+    {"Sid": "StartInstanceForDeploy", "Effect": "Allow", "Action": ["ec2:StartInstances", "ec2:DescribeInstances"], "Resource": "*"}
+  ]
+}

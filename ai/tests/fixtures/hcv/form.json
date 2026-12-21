@@ -1,0 +1,233 @@
+{
+  "id": "fpktvAY9QV_zJm6nupy9T",
+  "title": "HCV RNA Viral Load Assessment",
+  "description": null,
+  "sections": [
+    {
+      "id": "T7nVVN1kyKFjWRump_a5q",
+      "title": "Section 1",
+      "description": null,
+      "questions": [
+        {
+          "id": "1fd16ff8-c0b7-443a-b4aa-79c6e9308518",
+          "type": "date",
+          "title": "Sample Collection Date",
+          "description": null,
+          "required": true,
+          "options": null,
+          "validation": null,
+          "ai_checker": {
+            "enabled": true,
+            "prompt": "",
+            "check_type": "compliance",
+            "strictness": "medium",
+            "confidence_threshold": 0.7,
+            "knowledge_base_ids": [
+              "J8qISlws6U1C8ZyKoCvG4"
+            ]
+          },
+          "aliases": [],
+          "conditional": null
+        },
+        {
+          "id": "110dafe6-a97d-458c-9d07-c0259d343aeb",
+          "type": "time",
+          "title": "Sample Collection Time",
+          "description": null,
+          "required": true,
+          "options": null,
+          "validation": null,
+          "ai_checker": {
+            "enabled": true,
+            "prompt": "",
+            "check_type": "compliance",
+            "strictness": "medium",
+            "confidence_threshold": 0.7,
+            "knowledge_base_ids": [
+              "J8qISlws6U1C8ZyKoCvG4"
+            ]
+          },
+          "aliases": [],
+          "conditional": null
+        },
+        {
+          "id": "1b8e83cc-f321-4e12-8a2f-f5b830d85819",
+          "type": "short_text",
+          "title": "Sample ID",
+          "description": null,
+          "required": true,
+          "options": null,
+          "validation": null,
+          "ai_checker": {
+            "enabled": true,
+            "prompt": "",
+            "check_type": "compliance",
+            "strictness": "medium",
+            "confidence_threshold": 0.7,
+            "knowledge_base_ids": [
+              "J8qISlws6U1C8ZyKoCvG4"
+            ]
+          },
+          "aliases": [],
+          "conditional": null
+        },
+        {
+          "id": "d0f7c1cc-a268-4efa-9a5e-14975472268e",
+          "type": "short_text",
+          "title": "Laboratory Name",
+          "description": null,
+          "required": true,
+          "options": null,
+          "validation": null,
+          "ai_checker": {
+            "enabled": true,
+            "prompt": "",
+            "check_type": "compliance",
+            "strictness": "medium",
+            "confidence_threshold": 0.7,
+            "knowledge_base_ids": [
+              "J8qISlws6U1C8ZyKoCvG4"
+            ]
+          },
+          "aliases": [],
+          "conditional": null
+        },
+        {
+          "id": "a9378efa-1871-494a-b275-df2ee75947a8",
+          "type": "short_text",
+          "title": "Assay Version",
+          "description": null,
+          "required": true,
+          "options": null,
+          "validation": null,
+          "ai_checker": {
+            "enabled": true,
+            "prompt": "",
+            "check_type": "compliance",
+            "strictness": "medium",
+            "confidence_threshold": 0.7,
+            "knowledge_base_ids": [
+              "J8qISlws6U1C8ZyKoCvG4"
+            ]
+          },
+          "aliases": [],
+          "conditional": null
+        },
+        {
+          "id": "26820317-75a3-4c13-81c2-7dae82c07094",
+          "type": "dropdown",
+          "title": "Assay Name",
+          "description": null,
+          "required": true,
+          "options": [
+            {
+              "id": "e689c357-0fca-4f3e-824c-1ed00babfb36",
+              "label": "COBAS  TaqMan HCV Test v2.0"
+            },
+            {
+              "id": "b1fabac5-9d43-4d87-92de-f10a1d18c57f",
+              "label": "Other"
+            }
+          ],
+          "validation": null,
+          "ai_checker": {
+            "enabled": true,
+            "prompt": "",
+            "check_type": "compliance",
+            "strictness": "medium",
+            "confidence_threshold": 0.7,
+            "knowledge_base_ids": [
+              "J8qISlws6U1C8ZyKoCvG4"
+            ]
+          },
+          "aliases": [],
+          "conditional": null
+        },
+        {
+          "id": "635cf6c0-5106-47ee-99af-c89799f34ea8",
+          "type": "dropdown",
+          "title": "Specimen Type",
+          "description": null,
+          "required": true,
+          "options": [
+            {
+              "id": "e689c357-0fca-4f3e-824c-1ed00babfb36",
+              "label": "Serum"
+            },
+            {
+              "id": "498a10c9-3ac6-414f-808f-5c16360c06f2",
+              "label": "Other"
+            }
+          ],
+          "validation": null,
+          "ai_checker": {
+            "enabled": true,
+            "prompt": "",
+            "check_type": "compliance",
+            "strictness": "medium",
+            "confidence_threshold": 0.7,
+            "knowledge_base_ids": [
+              "J8qISlws6U1C8ZyKoCvG4"
+            ]
+          },
+          "aliases": [],
+          "conditional": null
+        },
+        {
+          "id": "66687c6b-0e5e-4aaf-a96f-19a9cec8950b",
+          "type": "dropdown",
+          "title": "Sample Status",
+          "description": null,
+          "required": true,
+          "options": [
+            {
+              "id": "e689c357-0fca-4f3e-824c-1ed00babfb36",
+              "label": "Collected"
+            },
+            {
+              "id": "498a10c9-3ac6-414f-808f-5c16360c06f2",
+              "label": "Not Collected"
+            },
+            {
+              "id": "2793cd72-ed44-4f0f-b04f-e5f0df2e50db",
+              "label": "Pending"
+            },
+            {
+              "id": "efe950ad-0137-43bf-9770-877ff6f93acb",
+              "label": "Pending"
+            }
+          ],
+          "validation": null,
+          "ai_checker": {
+            "enabled": true,
+            "prompt": "",
+            "check_type": "compliance",
+            "strictness": "medium",
+            "confidence_threshold": 0.7,
+            "knowledge_base_ids": [
+              "J8qISlws6U1C8ZyKoCvG4"
+            ]
+          },
+          "aliases": [],
+          "conditional": null
+        }
+      ]
+    }
+  ],
+  "status": "published",
+  "created_by": "tJ5kjSH4RYBjOeP5REsLI",
+  "created_at": "2026-12-08T05:21:31.514606+00:00",
+  "updated_at": "2026-12-08T09:03:54.832673+00:00",
+  "require_source_document": true,
+  "consistency_rules": [],
+  "rules_proposal": {
+    "status": "failed",
+    "added": 0,
+    "notes": [
+      "Rule suggestions could not be generated (TimeoutError); they will be tried again at the next publish."
+    ],
+    "generated_at": "2026-12-08T09:01:54.819582+00:00",
+    "input_key": ""
+  },
+  "created_by_name": null
+}
